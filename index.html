@@ -429,6 +429,9 @@ ol.cards{counter-reset:c}
 .player-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .player-x{position:static;width:auto;height:auto;border-radius:6px;padding:4px 10px;background:none;border:1px solid var(--line);color:var(--muted);font:500 12.5px var(--mono)}
 .player-x:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.player iframe{inset:auto;top:0;left:0;transform-origin:0 0}
+.grid>.m.is-playing{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -1225,8 +1228,19 @@ ol.cards{counter-reset:c}
     var x=document.createElement('button'); x.type='button'; x.className='player-x'; x.textContent=(root.lang==='ko'?'✕ 영상 닫기':'✕ Close video');
     box.appendChild(fr); box.appendChild(x);
     var s=$('.shot',fig); fig.insertBefore(box,s); s.hidden=true;
-    fig.classList.add('is-playing'); playing=fig;
+    fig.classList.add('is-playing'); playing=fig; fitPlayer();
   }
+  /* YouTube packs more buttons into its control bar for videos with chapters; in a narrow player they collide.
+     So a narrow player is drawn at a comfortable logical width and scaled down to fit its card. */
+  function fitPlayer(){
+    if(!playing) return;
+    var fr=$('.player-frame',playing), f=fr&&$('iframe',fr); if(!f) return;
+    var w=fr.clientWidth, fine=!window.matchMedia || window.matchMedia('(pointer:fine)').matches;
+    var s=(fine && w<860) ? Math.max(0.6, w/860) : 1;
+    f.style.width=f.style.height=(100/s)+'%';
+    f.style.transform=s<1?'scale('+s+')':'';
+  }
+  window.addEventListener('resize',fitPlayer);
 
   /* ---------- one click handler for everything (survives language swaps) ---------- */
   document.addEventListener('click',function(e){
