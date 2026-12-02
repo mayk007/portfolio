@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Name] · AI Research Engineer</title>
+<meta name="description" content="AI Research Engineer: Physical AI robot manipulation, LLM and RAG, vision defect inspection. Profile, projects and portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Layout idea: a lab report you can scan. Dark hero and video bands frame light, ruled sections;
+   every figure and video sits in the same framed "shot" so 40 media items read as one set. Single light theme by choice:
+   the source diagrams are drawn on white. */
+:root{
+  --bg:#f1f3f4; --surface:#ffffff; --ink:#15181c; --muted:#56606a; --line:#d5dbe0;
+  --accent:#e4491f; --accent-ink:#c23a14; --dark:#14171b; --dark-2:#1e2329; --on-dark:#eef1f3; --on-dark-muted:#9aa5ae;
+  --display:"Archivo","IBM Plex Sans KR",system-ui,sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+:lang(ko) body{word-break:keep-all;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+[id]{scroll-margin-top:72px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(20,23,27,.94);backdrop-filter:blur(8px);color:var(--on-dark);border-bottom:1px solid #2b3138}
+.nav-in{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 14px var(--display);white-space:nowrap}
+.brand i{width:10px;height:10px;background:var(--accent);border-radius:2px}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{padding:6px 10px;border-radius:6px;text-decoration:none;font-size:14px;color:var(--on-dark-muted);white-space:nowrap}
+.links a:hover{color:#fff;background:#262c33}
+.lang{display:flex;border:1px solid #3a424b;border-radius:8px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;padding:6px 11px;font:500 13px var(--mono);color:var(--on-dark-muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* hero */
+.hero{background:var(--dark);color:var(--on-dark);padding:0 0 40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:stretch}
+.hero-text{padding:64px 0 40px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.eyebrow{font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.hero .eyebrow,.dark .eyebrow{color:#ff7a50}
+h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.02em;max-width:14ch}
+:lang(ko) h1{max-width:11em;letter-spacing:-.03em;line-height:1.25}
+.hero-lead{font-size:18px;color:#c6ced5;max-width:56ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 12.5px var(--mono);padding:5px 10px;border:1px solid #3a424b;border-radius:999px;color:#d5dbe0}
+.tags.ink span{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:#f05a30}
+.btn.ghost{background:none;border:1px solid #4a535d;color:var(--on-dark)}
+.btn.ghost:hover{background:#262c33}
+.hero-img{position:relative;min-height:320px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+/* stats */
+.stats{display:grid;gap:12px}
+.hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:-1px;padding-top:28px;border-top:1px solid #2b3138}
+.stat{display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.stat .num{font:600 clamp(24px,3vw,34px)/1 var(--mono);color:var(--accent-ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .lbl{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.stat .lbl em{display:block;font-style:normal;font-weight:600;color:var(--ink);margin-top:4px}
+.stat.on{background:var(--dark);border-color:var(--dark)}
+.stat.on .num{color:#ff7a50}.stat.on .lbl{color:var(--on-dark-muted)}.stat.on .lbl em{color:#fff}
+.hero-stats .stat{background:var(--dark-2);border-color:#2b3138}
+.hero-stats .num{color:#ff7a50}.hero-stats .lbl{color:#b4bec7}
+.quad{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.quad4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tri{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.one{margin:16px 0}
+.tri .num{font-size:clamp(20px,2.1vw,25px)}
+
+/* sections */
+.sec{padding-top:72px;padding-bottom:72px}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .stat:not(.on){background:var(--bg)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:780px}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+.lead{font-size:17.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.two>*{min-width:0}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.block{margin-top:56px;padding-top:28px;border-top:2px solid var(--ink)}
+.sub{display:flex;align-items:baseline;gap:14px;font-size:clamp(20px,2.3vw,25px);font-weight:700;margin-bottom:22px}
+.sub .n{font:500 14px var(--mono);color:var(--accent-ink);flex:none}
+h4{font-size:17px;font-weight:700;margin:36px 0 14px}
+.two>div>h4:first-child,.vcols h4{margin-top:0}
+h4.mt{margin-top:48px}
+.cap{font-size:13.5px;color:var(--muted);margin-top:10px}
+.note{margin-bottom:12px;max-width:62ch}
+.note b{color:var(--accent-ink)}
+.callout{margin-top:18px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--bg);font-weight:500;border-radius:0 8px 8px 0}
+.callout.dark{background:var(--dark);color:var(--on-dark);border-left-color:var(--accent)}
+.callout.dark b{color:#ff7a50}
+
+/* spec list */
+.spec{margin:0;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.spec dt{font:500 12.5px/1.7 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.spec dd{margin:0;font-size:15px}
+.episode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:14px 18px;background:var(--bg);border-radius:10px}
+.episode .cap{grid-column:1/-1;margin:0;font-weight:600;color:var(--ink)}
+.episode dt{font:600 13px var(--mono);color:var(--accent-ink)}
+.episode dd{margin:0;font-size:14px;color:var(--muted)}
+
+/* pipeline */
+.pipe{display:flex;gap:0;margin-top:32px;overflow-x:auto;padding-bottom:4px}
+.pipe li{flex:1 0 108px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;font-size:13.5px}
+.pipe li::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:2px;background:var(--line)}
+.pipe li:first-child::before{display:none}
+.pipe span{position:relative;width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;background:var(--surface);font:600 14px var(--mono);color:var(--accent-ink)}
+.pipe b{font-weight:600}
+
+/* media */
+.grid{display:grid;gap:16px}
+.g1{grid-template-columns:minmax(0,1fr)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0c0e10;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.shot:hover img{transform:scale(1.03)}
+.m.wide .shot{aspect-ratio:16/9}
+.m.contain .shot{background:#fff;aspect-ratio:auto}
+.m.contain .shot img{height:auto;object-fit:contain}
+.m.contain .shot:hover img{transform:none}
+.play{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:6px;background:var(--accent);color:#fff;font:600 12.5px var(--mono)}
+.play i{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.shot:hover .play{background:#f05a30}
+figcaption{display:flex;flex-direction:column;gap:3px}
+.m-title{font-weight:600;font-size:15px;line-height:1.35}
+.m-desc{font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+/* lists */
+.fixes{display:flex;flex-direction:column;gap:12px;counter-reset:f}
+.fixes li{counter-increment:f;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;padding:14px 16px;background:var(--bg);border-radius:10px}
+.fixes li::before{content:counter(f);grid-row:1/3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--accent);font:600 13px var(--mono);color:var(--accent-ink);background:var(--surface)}
+.fixes b{font-weight:600}.fixes span{font-size:14.5px;color:var(--muted)}
+.mini{counter-reset:m;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.mini li{counter-increment:m;display:grid;grid-template-columns:26px minmax(0,1fr);font-size:14.5px}
+.mini li::before{content:counter(m);font:600 13px/1.8 var(--mono);color:var(--accent-ink)}
+.mini .cap{margin:0 0 4px;font-weight:600;color:var(--ink)}
+.flow{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.flow li{padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;position:relative;background:var(--surface)}
+.flow li+li::before{content:"↓";position:absolute;top:-17px;left:18px;font:600 13px var(--mono);color:var(--accent-ink);background:var(--surface);line-height:1}
+.flow li:last-child{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.dots{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.dots li{position:relative;padding-left:18px;font-size:15px}
+.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:var(--accent);border-radius:1px}
+.checks{display:flex;flex-direction:column}
+.checks li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.checks li:first-child{border-top:2px solid var(--ink)}
+
+/* grid figure (3x3 data design) */
+.gridfig{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:center;gap:18px}
+.g9{display:grid;grid-template-columns:repeat(3,52px);gap:12px;padding:18px;border:2px dashed var(--line);border-radius:12px;background:var(--bg)}
+.g9 span{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;background:var(--surface);font:600 14px var(--mono);color:var(--accent-ink)}
+.arrow{font:600 26px var(--mono);color:var(--accent-ink)}
+.place{padding:16px 14px;background:var(--accent);color:#fff;border-radius:10px;font-weight:600;font-size:14px;max-width:110px;text-align:center;line-height:1.3}
+.gridfig .cap{grid-column:1/-1;margin:0}
+
+/* dataset bars + model comparison */
+.bars{display:flex;gap:4px}
+.bars span{padding:9px 0;text-align:center;background:#f6c9bb;font:600 14px var(--mono);border-radius:4px;min-width:0}
+.bars span.on{background:var(--accent);color:#fff}
+.bars.lbls span{background:none;padding:5px 0 0;font-weight:400;font-size:12px;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.cmp>div{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;flex-direction:column;gap:4px;min-width:0}
+.cmp b{font:700 16px var(--display)}
+.cmp small{font:400 11.5px var(--mono);color:var(--muted)}
+.cmp p{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:6px}
+.cmp em{display:block;font-style:normal;font-weight:600;color:var(--accent-ink)}
+.cmp .on{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.cmp .on small,.cmp .on p{color:var(--on-dark-muted)}.cmp .on em{color:#ff7a50}
+.rot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:14px}
+.rot b{font-weight:600;margin-right:4px}
+.rot span{font:500 13px var(--mono);padding:5px 12px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.rot em{font-style:normal;font-weight:600;color:#1c7a45}
+.rot em::before{content:"✓ "}
+
+/* cards */
+.cards{display:grid;gap:14px}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards>div{padding:20px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px 4px 10px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.band .cards>div{background:var(--bg)}
+.cards.plain>div{border-top:1px solid var(--line);border-radius:10px}
+.cards b{font:700 16.5px/1.3 var(--display)}
+.cards p{font-size:14.5px;color:var(--muted)}
+.cards .tags{gap:6px}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font:500 14px var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.tbl .on td{background:var(--dark);color:#fff;border-color:var(--dark);font-weight:600}
+.tbl .on td:last-child{color:#ff7a50}
+
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:26px;border-left:2px solid var(--line);padding-left:22px}
+.tl>li{position:relative;display:flex;flex-direction:column;gap:3px}
+.tl>li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.when{font:500 13px var(--mono);color:var(--accent-ink)}
+.tl b{font:700 17px/1.3 var(--display)}
+.org{color:var(--muted);font-size:15px}
+.tl p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* patents */
+.pat{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.pat li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.pat code{font:500 13px var(--mono);color:var(--accent-ink)}
+.pt{font-size:14.5px}
+.pat em{font:500 12px var(--mono);font-style:normal;padding:2px 8px;border-radius:999px}
+.pat em.g{background:#dff3e6;color:#17633a}.pat em.p{background:#e9edf0;color:var(--muted)}
+
+/* videos band */
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .lead{color:var(--on-dark-muted)}
+.vcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.vcols>div:first-child{grid-row:span 2}
+.vcols h4{font:500 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff7a50;margin-bottom:8px}
+.vcols>div+div h4{margin-top:0}
+.vlist{border-top:1px solid #2b3138}
+.vrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 8px;background:none;border:0;border-bottom:1px solid #2b3138;text-align:left;color:var(--on-dark)}
+.vrow:hover{background:var(--dark-2)}
+.vn{font:500 13px var(--mono);color:var(--on-dark-muted)}
+.vt{font-size:15px}
+.vp{font-size:11px;color:#fff;background:var(--accent);width:26px;height:20px;display:grid;place-items:center;border-radius:4px}
+.pl{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px}
+.pl a{color:#ff7a50;font-weight:600;text-underline-offset:3px}
+
+/* contact */
+.contact .sec-head{margin-bottom:20px}
+.mail{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:14px;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.mail span{font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mail b{font:600 clamp(18px,2.4vw,24px) var(--mono);overflow-wrap:anywhere}
+.foot{padding:26px 0;border-top:1px solid var(--line);font:400 12.5px var(--mono);color:var(--muted)}
+
+/* lightbox */
+dialog#lb{border:0;padding:0;background:#0c0e10;color:var(--on-dark);width:min(1100px,96vw);max-height:94vh;border-radius:12px;overflow:hidden}
+dialog#lb::backdrop{background:rgba(8,10,12,.82)}
+dialog#lb[open]{display:flex;flex-direction:column}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;font:500 13px var(--mono);color:var(--on-dark-muted)}
+#lb-close,#lb-prev,#lb-next{background:none;border:0;color:#fff;width:40px;height:40px;border-radius:8px;font-size:20px;flex:none}
+#lb-close:hover,#lb-prev:hover,#lb-next:hover{background:#262c33}
+#lb-prev,#lb-next{font-size:30px}
+.lb-stage{display:flex;align-items:center;gap:4px;padding:0 4px;min-height:0;flex:1}
+#lb-view{flex:1;min-width:0;display:grid;place-items:center;position:relative}
+#lb-view img{max-height:70vh;width:auto;max-width:100%;object-fit:contain;border-radius:6px;background:#fff}
+#lb-view iframe{width:100%;aspect-ratio:16/9;max-height:70vh;border:0;border-radius:6px;background:#000}
+.lb-poster{position:relative;display:grid;place-items:center}
+.lb-go{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+.lb-go:hover{background:#f05a30}
+.lb-cap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px 18px}
+.lb-cap b{font-weight:600}.lb-cap span{color:var(--on-dark-muted);font-size:14px;flex:1 1 300px}
+.lb-cap a{color:#ff7a50;font:500 13px var(--mono)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .hero-text{padding:44px 0 28px}
+  .hero-img{min-height:0;aspect-ratio:16/10}
+  .hero-stats,.quad4,.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.c3,.vcols{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec{padding-top:52px;padding-bottom:52px}
+  .brand span{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .g3,.cmp,.episode{grid-template-columns:minmax(0,1fr)}
+  .tri{grid-template-columns:minmax(0,1fr)}
+  .spec div{grid-template-columns:96px minmax(0,1fr)}
+  .pat li{grid-template-columns:minmax(0,1fr) auto}
+  .pat code{grid-column:1/-1}
+  .g9{grid-template-columns:repeat(3,40px);gap:8px;padding:12px}
+  .g9 span{width:40px;height:40px}
+  .gridfig{gap:10px}
+  #lb-prev,#lb-next{width:30px}
+}
+@media (max-width:420px){.hero-stats,.quad4,.c4,.quad,.g2,.g4,.duo{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+
+/* ===== v2: views, jump bar, tabs, pipeline explorer, project cards ===== */
+.view[hidden],.ptab[hidden],.stage[hidden],.pcard[hidden]{display:none}
+button.brand{background:none;border:0;color:inherit;padding:0}
+.nl{background:none;border:0;padding:7px 12px;border-radius:6px;font-size:14.5px;font-weight:500;color:var(--on-dark-muted);white-space:nowrap}
+.nl:hover{color:#fff;background:#262c33}
+.nl[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--accent);border-radius:6px 6px 0 0}
+button.btn{border:0}
+button.btn.ghost{border:1px solid #4a535d}
+.btn.sm{padding:9px 14px;font-size:14px}
+.btn.ghost-l{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost-l:hover{background:var(--bg)}
+.jump{background:var(--dark-2);border-top:1px solid #2b3138;position:sticky;top:56px;z-index:15}
+.jump-in{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.jump-in::-webkit-scrollbar{display:none}
+.chip{background:none;border:1px solid #3a424b;color:#c6ced5;border-radius:999px;padding:5px 13px;font-size:13.5px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center}
+.chip:hover{border-color:var(--accent);color:#fff}
+#home [id]{scroll-margin-top:116px}
+ol.cards{counter-reset:c}
+.steps3 li{counter-increment:c;padding:20px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:4px 4px 10px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.steps3 li::before{content:"0" counter(c);font:600 13px var(--mono);color:var(--accent-ink)}
+.steps3 b{font:700 17px/1.3 var(--display)}
+.steps3 p{font-size:14.5px;color:var(--muted)}
+.aw li{grid-template-columns:86px minmax(0,1fr)}
+
+/* portfolio head + tabs */
+.pf-head{background:var(--dark);color:var(--on-dark);padding:44px 0 0}
+.pf-head h2{margin:10px 0 28px}
+.ptabs{display:flex;gap:6px;overflow-x:auto}
+.ptabbtn{flex:1 1 0;min-width:170px;text-align:left;display:flex;flex-direction:column;gap:3px;padding:14px 18px;background:var(--dark-2);border:1px solid #2b3138;border-bottom:0;border-radius:10px 10px 0 0;color:var(--on-dark-muted);font-size:13px}
+.ptabbtn b{font:700 17px var(--display);color:var(--on-dark)}
+.ptabbtn:hover{background:#262c33}
+.ptabbtn[aria-pressed="true"]{background:var(--bg);color:var(--muted);border-color:var(--bg)}
+.ptabbtn[aria-pressed="true"] b{color:var(--ink)}
+.ptabbtn[aria-pressed="true"]{box-shadow:inset 0 3px 0 var(--accent)}
+.pf-body{padding-top:44px}
+.pf-body .stat:not(.on),.pf-body .cards>div{background:var(--surface)}
+.pf-body .fixes li,.pf-body .episode,.pf-body .callout:not(.dark),.pf-body .g9,.pf-body .cmp>div:not(.on){background:var(--surface)}
+.results-h{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:72px}
+.results-h+.block{margin-top:24px}
+
+/* pipeline explorer */
+.explorer{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--ink);border-radius:0 0 14px 14px;padding:28px 28px 22px;margin-top:40px}
+.explorer .sub{margin-bottom:6px}
+.hint{margin:0 0 4px}
+.pipe.steps{margin-top:18px;padding-top:4px}
+.stagebtn{background:none;border:0;padding:0 2px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;position:relative;font-size:13.5px}
+.pipe.steps li::before{top:17px}
+.stagebtn span{transition:background .15s,color .15s}
+.stagebtn:hover span{background:#fde6de}
+.stagebtn[aria-pressed="true"] span{background:var(--accent);color:#fff}
+.stagebtn[aria-pressed="true"] b{color:var(--accent-ink)}
+.stagebtn.done span{background:#fde6de}
+.stages{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.stage-body{display:flex;flex-direction:column;gap:14px}
+.stage-body h3{font-size:clamp(20px,2.3vw,26px);font-weight:700}
+.stage-body .stats,.stage-body .episode{margin:0}
+.explorer .stat:not(.on),.explorer .fixes li,.explorer .episode,.explorer .callout:not(.dark),.explorer .g9{background:var(--bg)}
+.stage .gridfig{margin-top:8px}
+.stage-cta{display:flex;flex-wrap:wrap;gap:8px}
+.stage-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+#stage-count{font:500 13px var(--mono);color:var(--muted)}
+.pl a{color:var(--accent-ink)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters .chip{border-color:var(--line);color:var(--ink);background:var(--surface);padding:8px 15px;font-size:14.5px;font-weight:500}
+.filters .chip i{font:500 12px var(--mono);font-style:normal;color:var(--muted)}
+.filters .chip:hover{border-color:var(--accent);color:var(--ink)}
+.filters .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters .chip[aria-pressed="true"] i{color:#c6ced5}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pcard{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.pthumb{position:relative;background:#0c0e10;min-height:100%}
+.pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcat{position:absolute;left:10px;top:10px;font:500 11.5px var(--mono);padding:4px 9px;border-radius:999px;background:rgba(20,23,27,.86);color:#fff}
+.pbody{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.pmeta{font:500 12.5px var(--mono);color:var(--accent-ink)}
+.pbody h3{font-size:19px;font-weight:700;line-height:1.25}
+.pdesc{font-size:14.5px;color:var(--muted)}
+.pmetric{display:flex;align-items:baseline;gap:10px;font-size:13.5px;color:var(--muted)}
+.pmetric b{font:600 26px/1 var(--mono);color:var(--accent-ink);letter-spacing:-.02em}
+.prole{font-size:13.5px;display:flex;gap:8px}
+.prole i{font:500 11.5px/1.9 var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);flex:none}
+.pbody .tags{gap:5px}.pbody .tags span{font-size:11.5px;padding:3px 8px}
+.pbody .btn{margin-top:auto}
+.foot{background:var(--bg)}
+@media (max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.explorer{padding:20px 16px}.steps3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pcard{grid-template-columns:minmax(0,1fr)}.pthumb{aspect-ratio:16/9;min-height:0}.nl{padding:7px 8px;font-size:13.5px}.lang button{padding:6px 8px}}
+
+.pipe li::before{z-index:0}.stagebtn{z-index:1}.pipe>li>span{z-index:1}
+
+.hero-name{font:800 clamp(22px,2.6vw,30px)/1.1 var(--display);letter-spacing:-.01em;color:#fff;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+.hero-text{gap:18px}
+
+/* v3 */
+.hero-name{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;padding-bottom:16px}
+.hero h1{font-size:clamp(24px,3vw,36px);font-weight:700;max-width:22ch;letter-spacing:-.01em}
+:lang(ko) .hero h1{max-width:16em}
+.mail b{font-size:clamp(15px,1.6vw,18px);font-weight:500}
+.jump .chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+.hero-id{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--accent);background:var(--dark-2);flex:none}
+@media (max-width:560px){.avatar{width:84px;height:84px}}
+.hero-id{flex-wrap:nowrap;align-self:stretch}
+.hero-id .hero-name{min-width:0;font-size:clamp(26px,3.3vw,42px);line-height:1.12;text-wrap:balance}
+@media (max-width:560px){.hero-id{gap:14px}.hero-id .hero-name{font-size:24px;padding-bottom:10px}}
+
+.play em{font-style:normal;font-weight:500;opacity:.9;padding-left:7px;margin-left:1px;border-left:1px solid rgba(255,255,255,.5)}
+
+.chapters{margin-top:14px}
+.chapters .cap{margin:0 0 6px;font-weight:600;color:var(--ink)}
+.chapters ol{border-top:1px solid var(--line)}
+.chap{display:grid;grid-template-columns:auto 96px minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:9px 6px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}
+.chap:hover{background:var(--surface)}
+.chap code{font:500 12.5px var(--mono);color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <button type="button" class="brand" data-go="home"><i></i><span class="brand-name">[Your Name]</span></button>
+  <div class="links"><button type="button" class="nl" data-go="home" data-view="home" data-ko="홈">Home</button><button type="button" class="nl" data-go="projects" data-view="projects" data-ko="프로젝트">Projects</button><button type="button" class="nl" data-go="portfolio" data-view="portfolio" data-ko="포트폴리오">Portfolio</button><button type="button" class="nl" data-go="home:contact" data-ko="연락처">Contact</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div>
+</div></nav>
+<main id="top">
+
+<section class="view on" id="home">
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="hero-id"><img class="avatar" src="img/profile.jpg" alt="" onerror="this.remove()"><p class="hero-name" id="person-name">[Your Name]</p></div>
+      <p class="eyebrow" data-ko="AI 연구 엔지니어">AI Research Engineer</p>
+      <h1 data-ko="현장에서 작동해야 완성입니다.">It is finished only when it works in the field.</h1>
+      <p class="hero-lead" data-ko="AI 연구를 실제 로봇과 생산 라인에서 동작하는 시스템으로 만듭니다. Physical AI, LLM·RAG, 비전 검사 분야를 다룹니다.">I turn AI research into systems that run on real robots and production lines. My work spans Physical AI, LLM and RAG, and Vision Inspection.</p>
+      <p class="tags"><span>Physical AI</span><span>VLA (π0.5)</span><span>LLM · RAG</span><span>Vision Inspection</span></p>
+    </div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Collaborative robot arm stacking colored cubes"></div>
+  </div>
+  <div class="wrap stats hero-stats">
+    <div class="stat "><span class="num">5.5 yrs</span><span class="lbl" data-ko="산업 현장 AI 연구개발 경력">of AI research and development in industry</span></div>
+    <div class="stat "><span class="num">Ph.D.</span><span class="lbl" data-ko="인공지능융합학 박사">in Artificial Intelligence Convergence</span></div>
+    <div class="stat "><span class="num">10+</span><span class="lbl" data-ko="국내외 특허">patents in Korea and the US</span></div>
+    <div class="stat "><span class="num">2</span><span class="lbl" data-ko="Q1 SCI 논문, 우수논문상 2회">Q1 SCI journal papers, 2 best paper awards</span></div>
+  </div>
+</header><div class="jump"><div class="wrap jump-in"><button type="button" class="chip" data-go="home:about" data-ko="소개">About</button><button type="button" class="chip" data-go="home:vision-goal" data-ko="비전">Vision</button><button type="button" class="chip" data-go="home:career" data-ko="경력">Career</button><button type="button" class="chip" data-go="home:education" data-ko="학력">Education</button><button type="button" class="chip" data-go="home:publications" data-ko="논문">Publications</button><button type="button" class="chip" data-go="home:patents" data-ko="특허">Patents</button><button type="button" class="chip" data-go="home:awards" data-ko="수상 · 자격">Awards · Certificates</button><button type="button" class="chip" data-go="home:skills" data-ko="기술">Skills</button><button type="button" class="chip" data-go="home:contact" data-ko="연락처">Contact</button></div></div>
+<section id="about" class="wrap sec">
+  <header class="sec-head"><p class="eyebrow" data-ko="소개">About</p><h2 data-ko="저는 이런 엔지니어입니다">Who I am</h2></header>
+  <div class="two">
+    <div class="prose">
+      <p data-ko="산업 현장 경력 5년 6개월과 인공지능융합학 박사 학위를 가진 AI 연구 엔지니어입니다. 현재 부산의 한 기업에서 AI Robotics 팀을 이끌고 있습니다. 연구 분야는 Physical AI로, VLA(Vision-Language-Action) 모델을 이용해 로봇이 사람의 시연에서 조작 기술을 배우도록 합니다.">I am an AI research engineer with five and a half years in industry and a Ph.D. in Artificial Intelligence Convergence. Today I lead the AI Robotics team at a company in Busan. My research is Physical AI: teaching robots manipulation skills from human demonstrations with vision-language-action models.</p>
+      <p data-ko="π0.5 모델을 중심으로 텔레오퍼레이션 링크, 데이터 수집 앱, 학습, Fairino FR3 협동로봇 배포까지 파이프라인 전체를 단독으로 구축했습니다. 현재 컵 Pick-and-Place, 4단 큐브 스태킹, 양팔 전달의 세 가지 실환경 작업을 수행합니다.">On my own, I built the whole pipeline around the π0.5 model: the teleoperation link, the data collection app, training, and deployment on a Fairino FR3 collaborative robot. It now runs three real-world tasks: cup pick-and-place, four-cube stacking and a two-arm hand-off.</p>
+      <p data-ko="로보틱스 이전에는 Llama 3.1과 RAG 기반의 로컬 배포형 사내 챗봇과, 문서에서 Q&amp;amp;A 데이터셋을 자동 생성하는 파이프라인을 만들었습니다. 석사 연구부터는 제조 현장을 위한 딥러닝 품질 검사 시스템을 개발해 왔으며, 볼 조인트, 모터 하우징, 용접, O-링 검사를 다뤘습니다.">Before robotics, I built a locally deployed company chatbot with Llama 3.1 and RAG, and a pipeline that generates Q&amp;A datasets from documents. Since my master’s research I have developed deep learning quality inspection systems for manufacturing lines, covering ball joints, motor housings, welding and O-rings.</p>
+      <p data-ko="Global Korea Scholarship(GKS)으로 한국에 왔으며, 다양한 배경의 동료들과 한국어와 영어로 협업합니다.">I came to Korea on the Global Korea Scholarship (GKS) and work with colleagues from different backgrounds in Korean and English.</p>
+    </div>
+    <div><h4 data-ko="핵심 역량">What I bring</h4><ul class="checks">
+      <li><span data-ko="&lt;b&gt;로봇 매니퓰레이션 End-to-End 구축.&lt;/b&gt; VLA(π0.5) 파인튜닝, 실로봇 50/50 성공"><b>Robot manipulation, end to end.</b> VLA (π0.5) fine-tuning, 50/50 real-robot success</span></li>
+      <li><span data-ko="&lt;b&gt;비전 결함 검사 상용화.&lt;/b&gt; 분류 정확도 99.23%"><b>Vision Inspection in production.</b> 99.23% classification accuracy</span></li>
+      <li><span data-ko="&lt;b&gt;로컬 LLM·RAG.&lt;/b&gt; 사내 배포형 챗봇, 응답 정확도 25% 향상"><b>Local LLM and RAG.</b> On-prem chatbot, answer accuracy up 25%</span></li>
+      <li><span data-ko="&lt;b&gt;기술 리더십.&lt;/b&gt; 연구 로드맵 수립, 기술 의사결정, 결과 검토"><b>Technical leadership.</b> Research roadmap, technical decisions and review of results</span></li>
+      <li><span data-ko="&lt;b&gt;연구 성과의 지식재산화.&lt;/b&gt; SCI 논문 및 국내외 특허 10건 이상"><b>Research turned into IP.</b> SCI papers and 10+ patents in Korea and the US</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="vision-goal" class="sec band">
+ <div class="wrap">
+  <header class="sec-head"><p class="eyebrow" data-ko="비전">Vision</p><h2 data-ko="AI가 연구 단계에 머물지 않고 현장에서 안정적으로 작동하도록">AI that leaves the lab and runs reliably on site</h2><p class="lead" data-ko="비전, LLM, Physical AI 분야에서 쌓은 경험을 바탕으로 적용 분야를 계속 넓혀 가는 것이 목표입니다. 새로운 조직에서는 이렇게 시작합니다.">My goal is to keep widening where AI can be applied, building on experience in vision, LLMs and Physical AI. This is how I start in a new organization.</p></header>
+  <ol class="cards c3 steps3">
+    <li><b data-ko="먼저 현장을 파악합니다">Understand the field first</b><p data-ko="시스템이 운영되는 환경과 현장에서 실제로 발생하는 문제를 파악합니다.">Learn the environment the system runs in and the problems that really occur on site.</p></li>
+    <li><b data-ko="데이터 기준과 평가 방법을 정리합니다">Set shared data and evaluation standards</b><p data-ko="팀이 같은 기준으로 실험하고 결과를 비교할 수 있는 기반을 만듭니다.">Give the team one basis for running experiments and comparing results.</p></li>
+    <li><b data-ko="하나를 완성한 뒤 확장합니다">Finish one problem, then expand</b><p data-ko="하나의 문제를 현장 수준으로 완성한 뒤 다음 문제로 확장해, 조직이 AI로 해결할 수 있는 범위를 단계적으로 넓힙니다.">Bring one problem to field level, then move to the next, widening step by step what the organization solves with AI.</p></li>
+  </ol>
+  <h4 class="mt" data-ko="일하는 방식">How I work</h4>
+  <div class="cards c4">
+    <div><b data-ko="현장에서 작동해야 완성입니다">It is finished when it works in the field</b><p data-ko="현장에서는 조명이 바뀌고 물체가 움직이며 예상하지 못한 상황이 발생합니다. 프로젝트 초기부터 실패했을 때 시스템이 어떻게 반응할지를 함께 설계합니다.">Lighting changes, objects move and the unexpected happens. I design how the system reacts to failure from the first day of a project.</p></div>
+    <div><b data-ko="성능은 데이터 설계에서 결정됩니다">Performance is decided by data design</b><p data-ko="모델 구조를 바꾸기 전에 데이터가 문제를 충분히 대표하는지 먼저 확인합니다. 어떤 데이터가 부족한지 정확히 짚는 것이 모델을 바꾸는 것보다 효과가 큽니다.">Before changing the model, I check that the data represents the problem. Finding exactly which data is missing pays off more than a new architecture.</p></div>
+    <div><b data-ko="기술은 제약 조건에 맞춰 선택합니다">Technology is chosen to fit the constraints</b><p data-ko="최신 기술이 항상 최선은 아닙니다. 데이터 보안을 위해 로컬 LLM을 택했듯, 성능·비용·보안·유지보수성을 함께 따집니다.">The newest option is not always the best. I weigh performance, cost, security and maintainability, as with the on-prem LLM chosen for data security.</p></div>
+    <div><b data-ko="근거로 결정하고, 근거를 공유합니다">Decide on evidence and share it</b><p data-ko="기술 방향은 직급이나 의견이 아니라 실험 결과로 결정하고, 그 근거를 팀 전체와 투명하게 공유합니다.">Technical direction follows experimental results, not rank or opinion, and the evidence is shared openly with the whole team.</p></div>
+  </div>
+ </div>
+</section>
+<section id="career" class="wrap sec">
+  <header class="sec-head"><p class="eyebrow" data-ko="경력 · 학력">Experience · Education</p><h2 data-ko="경력 및 학력">Experience and education</h2></header>
+  <div class="two">
+    <div>
+      <h4 data-ko="경력">Experience</h4>
+      <ol class="tl">
+        <li><span class="when"><span data-ko="2024.09 – 재직 중">2024.09 – present</span></span>
+          <b data-ko="책임연구원 · AI Robotics 팀장">Principal Researcher · Team Lead, AI Robotics</b>
+          <span class="org" data-ko="AI·로보틱스 기업 연구소 · 부산">AI and robotics company, R&amp;D Center · Busan</span>
+          <ul class="dots">
+            <li><span data-ko="Physical AI 연구 로드맵 수립 및 팀 운영">Set the Physical AI research roadmap and run the team</span></li>
+            <li><span data-ko="기술 의사결정, 팀원 업무 분배 및 결과 검토">Technical decisions, task allocation and review of results</span></li>
+            <li><span data-ko="VLA 기반 매니퓰레이션 시스템을 데이터 수집부터 실로봇 배포까지 설계·구현">Designed and implemented the VLA manipulation system from data collection to real-robot deployment</span></li>
+          </ul></li>
+        <li><span class="when"><span data-ko="2021.05 – 2024.08">2021.05 – 2024.08</span></span>
+          <b data-ko="선임연구원 · 파트장, AI">Senior Researcher · Part Lead, AI</b>
+          <span class="org" data-ko="AI·로보틱스 기업 연구소 · 부산">AI and robotics company, R&amp;D Center · Busan</span>
+          <ul class="dots">
+            <li><span data-ko="실시간 결함 감지 파이프라인: 표면 결함 감지 정확도 20% 이상, 검사 속도 108% 향상">Real-time defect detection pipeline: surface-defect accuracy up 20%+, inspection speed up 108%</span></li>
+            <li><span data-ko="GAN 기반 데이터 증강: 결함 탐지 모델 학습 성능 32% 향상">GAN-based data augmentation: defect model training performance up 32%</span></li>
+            <li><span data-ko="오픈소스 LLM·RAG 기반 로컬 배포형 챗봇: 응답 정확도 25% 향상, 사내 데이터 보안 확보">Local chatbot on open-source LLM and RAG: answer accuracy up 25% with company data kept in-house</span></li>
+            <li><span data-ko="Q1 저널 논문 2편, 학술대회 논문 4편 이상, 특허 다수 출원">2 Q1 journal papers, 4+ conference papers, multiple patents filed</span></li>
+          </ul></li>
+      </ol>
+    </div>
+    <div>
+      <h4 id="education" data-ko="학력">Education</h4>
+      <ol class="tl">
+        <li><span class="when">2021.03 – 2024.02</span>
+          <b data-ko="박사, 인공지능융합학과">Ph.D., Artificial Intelligence Convergence</b>
+          <span class="org" data-ko="부산외국어대학교 대학원">Busan University of Foreign Studies</span>
+          <p data-ko="학위논문: 딥러닝을 이용한 자동 표면 결함 검사의 품질 관리 개선에 관한 연구. 2024 우수 박사학위논문상.">Dissertation: improving quality control with deep learning-based automatic surface defect inspection. 2024 Best Ph.D. Dissertation Award.</p></li>
+        <li><span class="when">2018.09 – 2021.02</span>
+          <b data-ko="석사, IT융합학과">M.S., IT Convergence</b>
+          <span class="org" data-ko="울산대학교 대학원">University of Ulsan</span>
+          <p data-ko="학위논문: 딥러닝 알고리즘 기반 O-링 결함 검사 프레임워크.">Thesis: deep learning-based O-ring defect inspection framework.</p></li>
+        <li><span class="when">2013.09 – 2017.07</span>
+          <b data-ko="학사, 컴퓨터공학과">B.S., Computer Engineering</b>
+          <span class="org" data-ko="타슈켄트 정보기술대학교">Tashkent University of Information Technologies</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section id="publications" class="sec band">
+ <div class="wrap">
+  <header class="sec-head"><p class="eyebrow" data-ko="논문 · 특허 · 수상">Publications · Patents · Awards</p><h2 data-ko="연구 성과">Research output</h2></header>
+  <div class="two">
+    <div>
+      <h4 data-ko="SCI 저널 논문">SCI journal papers</h4>
+      <ul class="dots">
+        <li><span data-ko="&lt;b&gt;IEEE Access (2023, Q1).&lt;/b&gt; 이미지 패칭과 합성 결함을 이용한 금속 표면 결함 인식"><b>IEEE Access (2023, Q1).</b> Metal surface defect recognition with image patching and synthetic defects</span></li>
+        <li><span data-ko="&lt;b&gt;MDPI Sensors (2022).&lt;/b&gt; 2D CNN + 공간·채널 어텐션 기반 3D 볼 조인트 소켓 검사"><b>MDPI Sensors (2022).</b> 3D ball joint socket inspection with 2D CNN + spatial and channel attention</span></li>
+        <li><span data-ko="&lt;b&gt;학술대회 논문.&lt;/b&gt; 4편 이상"><b>Conference papers.</b> 4+</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 id="patents" data-ko="특허: 등록 4건 · 출원 2건 표시, 총 10건 이상">Patents: 4 granted · 2 pending shown, 10+ in total</h4>
+      <ul class="pat"><li><code>KR102548130B1</code><span class="pt" data-ko="채널 어텐션 및 공간 어텐션을 이용한 결함 탐지 방법">Defect detection using channel and spatial attention</span><em class="g" data-ko="등록">Granted</em></li><li><code>KR102674100B1</code><span class="pt" data-ko="향상된 적대적 생성 신경망 모델을 이용하여 인공 결함 데이터를 생성하는 방법">Synthetic defect data generation with an enhanced GAN</span><em class="g" data-ko="등록">Granted</em></li><li><code>KR102670085B1</code><span class="pt" data-ko="신경망 모델을 이용하여 물품의 결함 여부를 예측하기 위한 방법">Predicting product defects with a neural network model</span><em class="g" data-ko="등록">Granted</em></li><li><code>KR102402194B1</code><span class="pt" data-ko="딥러닝 기반 엔드-투-엔드 O-RING 결함 검출 방법">End-to-end deep learning O-ring defect detection</span><em class="g" data-ko="등록">Granted</em></li><li><code>US20250058462A1</code><span class="pt" data-ko="Artificial intelligence training method for industrial robot">AI training method for industrial robots</span><em class="p" data-ko="출원">Pending</em></li><li><code>US20240161263A1</code><span class="pt" data-ko="Method for inspecting defects of product by using 2D image information">Product defect inspection using 2D image information</span><em class="p" data-ko="출원">Pending</em></li></ul>
+    </div>
+  </div>
+ </div>
+</section>
+<section id="awards" class="wrap sec">
+  <header class="sec-head"><p class="eyebrow" data-ko="수상 · 자격">Awards · Certificates</p><h2 data-ko="수상 및 자격">Awards and certificates</h2></header>
+  <div class="two">
+    <div>
+      <h4 data-ko="수상 및 장학">Awards and scholarships</h4>
+      <ul class="pat aw">
+        <li><code>2024</code><span class="pt" data-ko="우수 박사학위논문상 · 부산외국어대학교">Best Ph.D. Dissertation Award · Busan University of Foreign Studies</span></li>
+        <li><code>2023.05</code><span class="pt" data-ko="우수논문상 · 한국과학기술단체총연합회">Best Paper Award · Korean Federation of Science &amp; Technology Societies</span></li>
+        <li><code>2020.12</code><span class="pt" data-ko="우수논문상 · ICONI 2020">Best Paper Award · ICONI 2020</span></li>
+        <li><code>2017.09</code><span class="pt" data-ko="Global Korea Scholarship (GKS) · 한국 정부 전액 장학금">Global Korea Scholarship (GKS) · full scholarship from the Korean government</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-ko="어학 자격">Language certificates</h4>
+      <ul class="pat aw">
+        <li><code>2018.07</code><span class="pt" data-ko="TOPIK 4급 · 한국어">TOPIK Level 4 · Korean</span></li>
+        <li><code>2017.02</code><span class="pt" data-ko="IELTS 6.0 · 영어">IELTS 6.0 · English</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="skills" class="wrap sec">
+  <header class="sec-head"><p class="eyebrow" data-ko="기술">Skills</p><h2 data-ko="보유 기술">Skills</h2></header>
+  <div class="cards c4 plain">
+    <div><b data-ko="Physical AI">Physical AI</b><p class="tags ink"><span>VLA (π0.5)</span><span>Imitation Learning</span><span>Robot Manipulation</span><span>LeRobot</span><span>Teleoperation</span><span>Cobots</span></p></div>
+    <div><b data-ko="컴퓨터 비전">Computer vision</b><p class="tags ink"><span>Defect Inspection</span><span>Object Detection</span><span>CNN · Attention</span><span>GAN</span><span>Multimodal AI</span><span>OpenCV</span></p></div>
+    <div><b data-ko="생성형 AI">Generative AI</b><p class="tags ink"><span>LLM</span><span>RAG</span><span>LangChain</span><span>Llama 3.1</span><span>FAISS</span><span>Streamlit</span></p></div>
+    <div><b data-ko="프레임워크">Frameworks</b><p class="tags ink"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Scikit-learn</span></p></div>
+  </div>
+
+</section>
+<section id="contact" class="wrap sec contact">
+  <header class="sec-head"><p class="eyebrow" data-ko="연락처">Contact</p><h2 data-ko="연락하기">Get in touch</h2><p class="lead" data-ko="Physical AI, 로봇 러닝, 응용 AI 분야의 제안을 환영합니다.">Open to conversations about Physical AI, robot learning and applied AI roles.</p></header>
+  <p class="mail"><span data-ko="이메일">Email</span><b id="email">[Email]</b></p>
+</section>
+</section>
+<section class="view" id="projects" hidden>
+ <div class="wrap sec">
+  <header class="sec-head"><p class="eyebrow" data-ko="프로젝트">Projects</p><h2 data-ko="2018년부터 현재까지, 프로젝트 10개">Ten projects, 2018 to today</h2><p class="lead" data-ko="산업 프로젝트는 모두 현 직장 재직 중 수행했으며, 다수는 고객사 제조 현장과 연계해 진행했습니다. 각 카드에서 포트폴리오의 상세 내용으로 이동합니다.">All industry projects were carried out at my current company, many of them together with customers’ manufacturing sites. Each card opens its case study in the portfolio.</p></header>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true"><span data-ko="전체">All</span> <i>10</i></button>
+    <button type="button" class="chip" data-filter="physical" aria-pressed="false">Physical AI <i>3</i></button>
+    <button type="button" class="chip" data-filter="llm" aria-pressed="false">LLM · RAG <i>3</i></button>
+    <button type="button" class="chip" data-filter="vision" aria-pressed="false"><span data-ko="비전 검사">Vision Inspection</span> <i>4</i></button>
+  </div>
+  <div class="pgrid"><article class="pcard" data-cat="physical">
+  <div class="pthumb"><img src="img/deploy.jpg" alt="" loading="lazy"><span class="pcat" data-ko="Physical AI">Physical AI</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2025.01 – 현재">2025.01 – present</span></p>
+    <h3 data-ko="VLA 모델 기반 협동로봇 Pick-and-Place">Cobot pick-and-place with a VLA model</h3>
+    <p class="pdesc" data-ko="π0.5 기반 End-to-End 모방학습: 텔레오퍼레이션 데이터 수집, 학습, Fairino FR3 실로봇 배포.">End-to-end imitation learning on π0.5: teleoperation data collection, training and real-robot deployment on a Fairino FR3.</p>
+    <p class="pmetric"><b>100%</b><span data-ko="고정 위치 성공률">fixed-point success</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="시스템 전체 단독 설계 및 개발">Sole designer and developer</span></p>
+    <p class="tags ink"><span>Python</span><span>PyTorch</span><span>π0.5</span><span>LeRobot</span><span>Fairino FR3</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pa-task1" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="physical">
+  <div class="pthumb"><img src="img/stack3.jpg" alt="" loading="lazy"><span class="pcat" data-ko="Physical AI">Physical AI</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2025.01 – 현재">2025.01 – present</span></p>
+    <h3 data-ko="다단계 큐브 스태킹 및 동작 속도 6배 향상">Multi-step cube stacking and 6× speed-up</h3>
+    <p class="pdesc" data-ko="복구 포함 300 에피소드로 순서 의존 스태킹을 학습하고, 동작 속도를 2.5°/s에서 15°/s로 향상.">Order-dependent stacking learned from 300 episodes including recovery; motion speed raised from 2.5°/s to 15°/s.</p>
+    <p class="pmetric"><b>50/50</b><span data-ko="성공">successful runs</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="단독 설계 및 개발">Sole designer and developer</span></p>
+    <p class="tags ink"><span>π0.5</span><span>RTC</span><span>EMA filter</span><span>Action interpolation</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pa-task2" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="physical">
+  <div class="pthumb"><img src="img/bimanual.jpg" alt="" loading="lazy"><span class="pcat" data-ko="Physical AI">Physical AI</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2026.09 – 현재">2026.09 – present</span></p>
+    <h3 data-ko="양팔 매니퓰레이션: 큐브 전달">Bimanual Manipulation: Cube Transfer</h3>
+    <p class="pdesc" data-ko="FR3 + FR5 듀얼 암 전달 작업. SmolVLA, π0.5 LoRA, π0.5 전체 파인튜닝 비교 및 OpenCV 자동 성공 판정.">FR3 + FR5 dual arm hand-off. Compared SmolVLA, π0.5 LoRA and π0.5 full fine-tuning; automatic OpenCV success detection.</p>
+    <p class="pmetric"><b>20/20</b><span data-ko="평가 성공">evaluation runs</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="단독 설계 및 개발">Sole designer and developer</span></p>
+    <p class="tags ink"><span>π0.5</span><span>LeRobot v3</span><span>Quest WebXR</span><span>OpenCV</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pa-task3" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="llm">
+  <div class="pthumb"><img src="img/chatbot.jpg" alt="" loading="lazy"><span class="pcat" data-ko="LLM · RAG">LLM · RAG</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2024.06 – 2024.11">2024.06 – 2024.11</span></p>
+    <h3 data-ko="오픈소스 LLM과 RAG를 활용한 로컬 배포형 프라이빗 챗봇">Private on-prem chatbot with open-source LLM and RAG</h3>
+    <p class="pdesc" data-ko="데이터 보안을 위해 Llama 3.1을 사내 서버에 로컬 배포하고, 문서·이미지·음성·웹을 대상으로 RAG를 결합.">Llama 3.1 deployed on a company server for data security, with RAG over documents, images, audio and web pages.</p>
+    <p class="pmetric"><b>+25%</b><span data-ko="응답 정확도">answer accuracy</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="파이프라인 설계 및 개발, LLM 선정, RAG 통합, 성능 평가">Pipeline design and development, LLM selection, RAG integration, evaluation</span></p>
+    <p class="tags ink"><span>LangChain</span><span>Llama 3.1</span><span>LLaVA 13B</span><span>FAISS</span><span>Streamlit</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-chatbot" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="llm">
+  <div class="pthumb"><img src="img/qa-thumb.jpg" alt="" loading="lazy"><span class="pcat" data-ko="LLM · RAG">LLM · RAG</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2024.03 – 2024.06">2024.03 – 2024.06</span></p>
+    <h3 data-ko="RAG 기반 문서 Q&amp;amp;A 데이터셋 자동 생성 시스템">RAG-based document Q&amp;A dataset generation</h3>
+    <p class="pdesc" data-ko="다양한 문서에서 Q&amp;amp;A를 자동 생성하고 품질을 관리하는 프로세스 구축, 문서 기반 대화 시스템 프로토타입 배포.">Generates question–answer pairs from documents automatically and manages their quality; prototype dialogue system deployed.</p>
+    <p class="pmetric"><b>+30%</b><span data-ko="생성 자동화율">generation automation</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="RAG 파이프라인 설계, Q&amp;amp;A 데이터셋 생성, 모델 튜닝">RAG pipeline design, dataset generation, model tuning</span></p>
+    <p class="tags ink"><span>LangChain</span><span>Google PaLM</span><span>FAISS</span><span>LSH</span><span>Streamlit</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-qa" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="llm">
+  <div class="pthumb"><img src="img/filesearch.jpg" alt="" loading="lazy"><span class="pcat" data-ko="LLM · RAG">LLM · RAG</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2024">2024</span></p>
+    <h3 data-ko="파일 검색 엔진">File search engine</h3>
+    <p class="pdesc" data-ko="사내 문서·이미지 아카이브를 검색하고 결과를 다운로드.">Search across internal document and image archives, with downloadable results.</p>
+    <p class="pmetric"><b>Demo</b><span data-ko="동작 데모">working tool</span></p>
+    
+    
+    <button type="button" class="btn sm" data-go="portfolio:pj-filesearch" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="vision">
+  <div class="pthumb"><img src="img/gmaw-thumb.jpg" alt="" loading="lazy"><span class="pcat" data-ko="비전 검사">Vision Inspection</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2023.09 – 2024.02">2023.09 – 2024.02</span></p>
+    <h3 data-ko="GMAW 용접 품질 모니터링을 위한 멀티모달 학습">Multimodal learning for GMAW welding quality</h3>
+    <p class="pdesc" data-ko="용접 영상과 전압·전류·가스 센서 데이터를 융합해 용접 품질을 실시간 모니터링, 파일럿 프로젝트 완료.">Fuses welding video with voltage, current and gas sensor signals to monitor weld quality in real time; pilot completed.</p>
+    <p class="pmetric"><b>98.67%</b><span data-ko="OK / NG 정확도">OK / NG accuracy</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="모델 아키텍처 설계 및 학습, 데이터 수집 및 전처리, 성능 평가">Architecture design and training, data collection, evaluation</span></p>
+    <p class="tags ink"><span>TensorFlow</span><span>Keras</span><span>OpenCV</span><span>ResNet50</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-gmaw" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="vision">
+  <div class="pthumb"><img src="img/motor-thumb.jpg" alt="" loading="lazy"><span class="pcat" data-ko="비전 검사">Vision Inspection</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2022.06 – 2023.05">2022.06 – 2023.05</span></p>
+    <h3 data-ko="모터 하우징 표면 결함 검사와 GAN 결함 데이터 생성">Motor housing surface defects with GAN-generated data</h3>
+    <p class="pdesc" data-ko="SDG-GAN으로 결함 데이터 80% 추가 확보, Inception-CNN으로 미세 결함 분류. 학습 시간 50% 단축, 검사 속도 85% 향상. 특허 KR102674100B1.">SDG-GAN adds 80% more defect data; an Inception-CNN classifies tiny defects. Training time down 50%, inspection speed up 85%. Patent KR102674100B1.</p>
+    <p class="pmetric"><b>99.23%</b><span data-ko="분류 정확도">classification accuracy</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="GAN과 분류 모델을 직접 설계·학습·최적화">Designed, trained and optimized both the GAN and the classification model myself</span></p>
+    <p class="tags ink"><span>TensorFlow</span><span>Keras</span><span>GAN</span><span>CNN</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-motor" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="vision">
+  <div class="pthumb"><img src="img/ball-thumb.jpg" alt="" loading="lazy"><span class="pcat" data-ko="비전 검사">Vision Inspection</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2021.05 – 2021.11">2021.05 – 2021.11</span></p>
+    <h3 data-ko="자동차 볼 조인트 소켓 실시간 결함 검사">Real-time ball joint socket inspection</h3>
+    <p class="pdesc" data-ko="2D 카메라 5대와 어텐션 CNN으로 생산 라인에 실시간 검사 시스템 구축. 검사 속도 108% 향상. 특허 KR102548130B1.">Image-based real-time inspection built into the production line with five 2D cameras and an attention CNN. Inspection speed up 108%. Patent KR102548130B1.</p>
+    <p class="pmetric"><b>98.52%</b><span data-ko="OK / NG 정확도">OK / NG accuracy</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="데이터 전처리 및 라벨링, 결함 탐지 모델 설계·개발, 훈련 및 최적화">Data labeling, detection model design, training and optimization</span></p>
+    <p class="tags ink"><span>TensorFlow</span><span>Scikit-learn</span><span>CNN</span><span>Spatial · channel attention</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-ball" data-ko="상세 보기 →">Open case study →</button>
+  </div></article><article class="pcard" data-cat="vision">
+  <div class="pthumb"><img src="img/oring-thumb.jpg" alt="" loading="lazy"><span class="pcat" data-ko="비전 검사">Vision Inspection</span></div>
+  <div class="pbody">
+    <p class="pmeta"><span data-ko="2018.09 – 2020.11">2018.09 – 2020.11</span></p>
+    <h3 data-ko="O-링 결함 검사 프레임워크">O-ring defect inspection framework</h3>
+    <p class="pdesc" data-ko="석사 연구의 2단계 프레임워크: EfficientDet-D1로 위치 검출, EfficientNet-B0로 분류. ICONI 2020 우수논문상, 특허 KR102402194B1.">Two-stage framework from my M.S. research: EfficientDet-D1 localizes, EfficientNet-B0 classifies. ICONI 2020 Best Paper; patent KR102402194B1.</p>
+    <p class="pmetric"><b>97%</b><span data-ko="테스트 정확도">test accuracy</span></p>
+    <p class="prole"><i data-ko="역할">Role</i><span data-ko="울산대학교 석사 연구">M.S. research, University of Ulsan</span></p>
+    <p class="tags ink"><span>EfficientDet-D1</span><span>EfficientNet-B0</span><span>LabelImg</span></p>
+    <button type="button" class="btn sm" data-go="portfolio:pj-oring" data-ko="상세 보기 →">Open case study →</button>
+  </div></article></div>
+ </div>
+</section>
+<section class="view" id="portfolio" hidden>
+ <div class="pf-head"><div class="wrap">
+  <p class="eyebrow" data-ko="포트폴리오">Portfolio</p>
+  <h2 data-ko="데모 영상과 함께 보는 상세 사례">Case studies with demo videos</h2>
+  <div class="ptabs" role="tablist">
+    <button type="button" class="ptabbtn" data-ptab="pf-physical" aria-pressed="true"><b>Physical AI</b><span data-ko="2025 – 현재 · 영상 12편">2025 – present · 12 videos</span></button>
+    <button type="button" class="ptabbtn" data-ptab="pf-llm" aria-pressed="false"><b>LLM · RAG</b><span data-ko="2024 – 2025 · 영상 2편">2024 – 2025 · 2 videos</span></button>
+    <button type="button" class="ptabbtn" data-ptab="pf-vision" aria-pressed="false"><b data-ko="비전 검사">Vision Inspection</b><span data-ko="2018 – 2024 · 영상 2편">2018 – 2024 · 2 videos</span></button>
+  </div>
+ </div></div>
+ <div class="wrap sec pf-body">
+<div class="ptab" id="pf-physical">
+  <header class="sec-head"><p class="eyebrow" data-ko="Part 1 · 2025 – 현재">Part 1 · 2025 – present</p><h2 data-ko="Physical AI 로봇 매니퓰레이션">Physical AI robot manipulation</h2><p class="lead" data-ko="VLA 모델 π0.5 기반 모방학습. 파이프라인 전체를 단독으로 설계·구축했기 때문에 실제 진행 순서대로 보여 드리고, 이어서 각 작업의 최종 결과를 정리했습니다.">Imitation learning with the π0.5 vision-language-action model. I designed and built the whole pipeline alone, so it is shown here in the order it runs; the final results of each task follow.</p></header>
+  <div class="two overview">
+    <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2025.01 – 현재">2025.01 – present</dd></div><div><dt data-ko="역할">Role</dt><dd data-ko="단독 설계 및 개발 (AI Robotics 팀장)">Sole designer and developer (AI Robotics team lead)</dd></div><div><dt data-ko="하드웨어">Hardware</dt><dd data-ko="Fairino FR3 협동로봇 · Jodell 그리퍼 · RealSense 2대">Fairino FR3 cobot · Jodell gripper · 2× RealSense</dd></div><div><dt data-ko="모델">Model</dt><dd data-ko="π0.5 (Vision-Language-Action) 파인튜닝">π0.5 (vision-language-action) fine-tuning</dd></div><div><dt data-ko="학습">Training</dt><dd data-ko="200 → 270 에피소드 (3×3 그리드) · 20k 스텝">200 → 270 episodes (3×3 grid) · 20k steps</dd></div></dl>
+    <div class="stats quad">
+      <div class="stat "><span class="num">100%</span><span class="lbl" data-ko="고정 위치 Pick-and-Place 성공률">fixed-point pick-and-place success rate</span></div>
+      <div class="stat "><span class="num">50/50</span><span class="lbl" data-ko="큐브 스태킹 50회 중 50회 성공">cube-stacking runs succeeded</span></div>
+      <div class="stat "><span class="num">6×</span><span class="lbl" data-ko="동작 속도 향상, 2.5°/s → 15°/s">faster motion, 2.5°/s → 15°/s</span></div>
+      <div class="stat "><span class="num">20/20</span><span class="lbl" data-ko="양팔 작업 평가 성공">bimanual evaluation runs</span></div>
+    </div>
+  </div>
+
+  <article class="block explorer" id="pa-pipeline">
+    <h3 class="sub"><span class="n">A</span><span data-ko="Physical AI 통합 파이프라인">Physical AI integration pipeline</span></h3>
+    <p class="cap hint" data-ko="단계를 선택하거나 화살표로 차례대로 넘겨 보세요.">Select a stage, or step through with the arrows.</p>
+    <ol class="pipe steps" role="tablist"><li><button type="button" class="stagebtn" data-stage="1" aria-pressed="true"><span>1</span><b data-ko="환경 구축">Environment setup</b></button></li><li><button type="button" class="stagebtn" data-stage="2" aria-pressed="false"><span>2</span><b data-ko="텔레오퍼레이션">Teleoperation</b></button></li><li><button type="button" class="stagebtn" data-stage="3" aria-pressed="false"><span>3</span><b data-ko="데이터 수집">Data collection</b></button></li><li><button type="button" class="stagebtn" data-stage="4" aria-pressed="false"><span>4</span><b data-ko="정책 학습 및 검증">Policy training and validation</b></button></li><li><button type="button" class="stagebtn" data-stage="5" aria-pressed="false"><span>5</span><b data-ko="배포 및 추론">Deployment and inference</b></button></li><li><button type="button" class="stagebtn" data-stage="6" aria-pressed="false"><span>6</span><b data-ko="반복">Repeat</b></button></li></ol>
+    <div class="stages"><div class="stage" data-stage="1"><div class="two"><div class="grid g1"><figure class="m wide">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/hardware.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="실환경 하드웨어">Real-world hardware</b><span class="m-desc" data-ko="FR3 협동로봇, 전동 그리퍼, 손목·상단 카메라로 구성한 작업 셀">Work cell with an FR3 cobot, electric gripper, wrist and top cameras</span></figcaption></figure></div>
+<div class="stage-body"><p class="eyebrow">Stage 1 / 6</p><h3 data-ko="환경 구축: 실환경 작업 셀">Environment setup: the real-world work cell</h3><p data-ko="모든 것은 로봇을 위해 직접 구성한 작업 셀에서 시작합니다. 로봇 팔, 그리퍼, 그리고 정책에 작업 장면을 제공하는 카메라 2대입니다.">Everything starts with the cell I set up for the robot: the arm, the gripper and two cameras that give the policy its view of the task.</p><dl class="spec"><div><dt data-ko="로봇">Robot</dt><dd data-ko="Fairino FR3 협동로봇">Fairino FR3 collaborative robot</dd></div><div><dt data-ko="그리퍼">Gripper</dt><dd data-ko="Jodell 전동 그리퍼">Jodell electric gripper</dd></div><div><dt data-ko="카메라">Cameras</dt><dd data-ko="RealSense 2대 (손목 · 상단)">2× RealSense (wrist · top)</dd></div></dl></div></div></div><div class="stage" data-stage="2" hidden><div class="two"><div class="grid g1"><figure class="m video wide" data-yt="wuXqut7uR94" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/teleop.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="텔레오퍼레이션 데모">Teleoperation demo</b><span class="m-desc" data-ko="3D SpaceMouse 입력 → IK → 관절 명령을 UDP로 전송">3D SpaceMouse input → IK → joint commands streamed over UDP</span></figcaption></figure></div>
+<div class="stage-body"><p class="eyebrow">Stage 2 / 6</p><h3 data-ko="텔레오퍼레이션: 사람이 직접 작업을 시연">Teleoperation: demonstrating the task by hand</h3><p data-ko="시연 데이터는 로봇을 직접 조종해 기록합니다. SpaceMouse 입력을 역기구학으로 관절 명령으로 바꿔 로봇에 전송하는 텔레오퍼레이션 링크를 직접 구축했습니다.">Demonstrations are recorded by driving the robot myself. I built the teleoperation link: SpaceMouse input is converted through inverse kinematics into joint commands and streamed to the robot.</p><div class="stats one"><div class="stat "><span class="num">80 Hz</span><span class="lbl" data-ko="텔레오퍼레이션 로봇 제어">teleoperation robot control</span></div></div></div></div></div><div class="stage" data-stage="3" hidden><div class="two"><div class="grid g1"><figure class="m video wide" data-yt="JK_YMd7BOAw" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/data-app.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="자체 개발 데이터 수집 앱">Custom data collection app</b><span class="m-desc" data-ko="실시간 영상·제어 모니터링, 저장 / 재녹화, 데이터셋 리플레이">Live video and control monitoring, save / re-record, dataset replay</span></figcaption></figure></div>
+<div class="stage-body"><p class="eyebrow">Stage 3 / 6</p><h3 data-ko="데이터 수집: 자체 개발 앱과 의도적으로 설계한 데이터셋">Data collection: a custom app and a deliberate dataset</h3><p data-ko="수집 앱을 직접 개발하고 데이터셋 구성을 설계했습니다. 물체의 위치와 자세를 다양하게 바꾸고, 실패와 복구 에피소드를 포함했습니다.">I wrote the collection app and designed what goes into the dataset: varied object positions and poses, plus failure and recovery episodes.</p><dl class="episode"><p class="cap" data-ko="에피소드 데이터">Episode data</p>
+   <div><dt>action</dt><dd data-ko="리더 관절 + 그리퍼">leader joints + gripper</dd></div><div><dt>state</dt><dd data-ko="팔로워 관절 + 그리퍼">follower joints + gripper</dd></div>
+   <div><dt>images</dt><dd data-ko="손목 · 상단 카메라">wrist · top camera</dd></div><div><dt>task</dt><dd data-ko="언어 지시문">language instruction</dd></div></dl></div></div></div><div class="stage" data-stage="4" hidden><div class="two"><div class="grid g1"><div class="grid g2"><figure class="m video " data-yt="GpUTavCaYBQ" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/fail-grasp.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="초기 실패: 파지">Early failure: grasp</b><span class="m-desc" data-ko="그리퍼가 컵에 도달하지만 파지에 실패">Gripper reaches the cup but fails to grasp</span></figcaption></figure><figure class="m video " data-yt="FaaNX12ByTQ" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/fail-unstable.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="초기 실패: 불안정한 동작">Early failure: unstable motion</b><span class="m-desc" data-ko="추론 중 로봇 동작이 불안정">Unstable robot motion during inference</span></figcaption></figure></div></div>
+<div class="stage-body"><p class="eyebrow">Stage 4 / 6</p><h3 data-ko="정책 학습 및 검증: 실로봇에서 찾아낸 실패">Policy training and validation: failures found on the real robot</h3><p data-ko="π0.5 파인튜닝, 20k 스텝. 첫 정책을 실로봇에서 검증한 결과, 시연에 없던 상황에서 흔들렸고 실패 후 복구하지 못했습니다.">π0.5 fine-tuning, 20k steps. Validating the first policy on the real robot showed that it wavered outside the demonstrated situations and could not recover after a failure.</p><ol class="fixes"><li><b data-ko="다양한 시연 데이터">Diverse demonstrations</b><span data-ko="컵의 위치와 자세를 다양하게 바꿔 데이터를 다시 수집해 커버리지를 확대">Re-collected data with varied cup positions and poses to widen coverage</span></li><li><b data-ko="Failure-case 데이터">Failure-case data</b><span data-ko="파지 실패와 복구 에피소드를 추가해 정책이 멈추지 않고 재시도하도록 학습">Added failed-grasp and recovery episodes so the policy retries instead of stopping</span></li><li><b data-ko="정책 최적화 · RTC">Policy optimization · RTC</b><span data-ko="확장된 데이터로 π0.5를 재학습하고, Real-Time Chunking으로 액션 청크 간 전환을 부드럽게 처리">Retrained π0.5 on the expanded data; Real-Time Chunking smooths transitions between action chunks</span></li></ol></div></div></div><div class="stage" data-stage="5" hidden><div class="two"><div class="grid g1"><figure class="m video wide" data-yt="yoGYIu4MAv4" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/deploy.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="정책 배포 (100%)">Policy deployment (100%)</b><span class="m-desc" data-ko="실로봇 배포 (2배속 촬영)">Real-robot deployment, 2× speed capture</span></figcaption></figure></div>
+<div class="stage-body"><p class="eyebrow">Stage 5 / 6</p><h3 data-ko="배포 및 추론: 정책이 실로봇에서 동작">Deployment and inference: the policy runs on the real robot</h3><p data-ko="파인튜닝한 정책을 비동기 추론으로 로봇에 적용해, 다음 액션 청크를 계산하는 동안에도 동작이 부드럽게 이어집니다.">The fine-tuned policy is served to the robot with asynchronous inference so that motion stays smooth while the next action chunk is computed.</p><dl class="spec"><div><dt data-ko="추론">Inference</dt><dd data-ko="비동기 추론 · RTC · 액션 청킹(30) · 10 Hz">Async inference · RTC · action chunking (30) · 10 Hz</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python, PyTorch, LeRobot">Python, PyTorch, LeRobot</dd></div></dl><div class="stats one"><div class="stat "><span class="num">100%</span><span class="lbl" data-ko="고정 위치 Pick-and-Place 성공률">fixed-point pick-and-place success rate</span></div></div></div></div></div><div class="stage" data-stage="6" hidden><div class="two"><div class="grid g1"><div class="gridfig"><div class="g9" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div><span class="arrow" aria-hidden="true">→</span>
+   <span class="place" data-ko="고정 Place 지점">Fixed place point</span><p class="cap" data-ko="두 번째 데이터 수집: Pick 영역을 3×3 그리드로 나누고 각 지점에서 시연을 수집">Second round of data: pick area split into a 3×3 grid; demonstrations collected at each point</p></div><div class="stats tri"><div class="stat "><span class="num">10</span><span class="lbl" data-ko="지점당 에피소드 · 총 90&lt;em&gt;강건하지 않음&lt;/em&gt;">eps/point · 90 total<em>not robust</em></span></div><div class="stat "><span class="num">20</span><span class="lbl" data-ko="지점당 에피소드 · 총 180&lt;em&gt;여전히 부족&lt;/em&gt;">eps/point · 180 total<em>still not enough</em></span></div><div class="stat on"><span class="num">30</span><span class="lbl" data-ko="지점당 에피소드 · 총 270&lt;em&gt;전 영역에서 강건&lt;/em&gt;">eps/point · 270 total<em>robust everywhere</em></span></div></div></div>
+<div class="stage-body"><p class="eyebrow">Stage 6 / 6</p><h3 data-ko="반복: 강건해질 때까지 데이터로 돌아가고, 다음 작업으로 확장">Repeat: back to data until it is robust, then on to the next task</h3><p data-ko="배포가 끝이 아닙니다. 첫 정책은 한 지점에서만 학습해 위치가 바뀌면 실패했기 때문에, 데이터 수집 단계로 돌아가 동일한 설정으로 재학습하고 다시 배포했습니다. 바뀐 것은 데이터 양뿐입니다.">Deployment is not the end of the loop. The first policy was trained on one pick point and failed when the location changed, so I went back to data collection, retrained with the same setup and deployed again. Only the amount of data changed.</p><p class="callout"><span data-ko="같은 루프를 구조 변경 없이 순서 의존적인 큐브 스태킹과 양팔 매니퓰레이션으로 확장했습니다.">The same loop then carried over to order-dependent cube stacking and to bimanual manipulation, without changing its structure.</span></p><p class="stage-cta"><button type="button" class="btn sm" data-go="portfolio:pa-task1" data-ko="Task 1 결과 ↓">Task 1 results ↓</button><button type="button" class="btn sm" data-go="portfolio:pa-task2" data-ko="Task 2 결과 ↓">Task 2 results ↓</button><button type="button" class="btn sm" data-go="portfolio:pa-task3" data-ko="Task 3 결과 ↓">Task 3 results ↓</button></p></div></div></div></div>
+    <p class="stage-nav"><button type="button" class="btn sm ghost-l" data-stage-step="-1" data-ko="← 이전 단계">← Previous stage</button><span id="stage-count">1 / 6</span><button type="button" class="btn sm" data-stage-step="1" data-ko="다음 단계 →">Next stage →</button></p>
+  </article>
+
+  <h3 class="results-h" data-ko="작업별 최종 결과">Final results by task</h3>
+
+  <article class="block" id="pa-task1">
+    <h3 class="sub"><span class="n">B1</span><span data-ko="Task 1: Pick-and-Place (컵)">Task 1: pick-and-place (cup)</span></h3>
+    <div class="two">
+      <div>
+        <div class="grid g1"><figure class="m video wide" data-yt="yoGYIu4MAv4" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/deploy.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="실로봇 Pick-and-Place">Pick-and-place on the real robot</b><span class="m-desc" data-ko="정책 배포, 2배속 촬영">Policy deployment, 2× speed capture</span></figcaption></figure></div>
+        <ol class="mini">
+          <li><span data-ko="&lt;b&gt;Pick.&lt;/b&gt; Pick 영역 어디에 있든 컵을 파지"><b>Pick.</b> Grasps the cup wherever it stands in the pick area</span></li>
+          <li><span data-ko="&lt;b&gt;Place.&lt;/b&gt; 고정된 Place 지점으로 옮김"><b>Place.</b> Carries it to the fixed place point</span></li>
+          <li><span data-ko="&lt;b&gt;Recover.&lt;/b&gt; 파지 실패 시 재시도하고, 컵이 이동하면 추종"><b>Recover.</b> Retries after a failed grasp and follows the cup if it is moved</span></li>
+        </ol>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="로봇">Robot</dt><dd data-ko="Fairino FR3 협동로봇 · Jodell 전동 그리퍼">Fairino FR3 cobot · Jodell electric gripper</dd></div><div><dt data-ko="카메라">Cameras</dt><dd data-ko="RealSense 2대 (손목 · 상단)">2× RealSense (wrist · top)</dd></div><div><dt data-ko="텔레오퍼레이션">Teleoperation</dt><dd data-ko="3D SpaceMouse, 80 Hz 로봇 제어">3D SpaceMouse, 80 Hz robot control</dd></div><div><dt data-ko="데이터">Data</dt><dd data-ko="200 → 270 에피소드 · 3×3 그리드 (9개 지점 × 30)">200 → 270 episodes · 3×3 grid (9 points × 30)</dd></div><div><dt data-ko="모델">Model</dt><dd data-ko="π0.5 파인튜닝 (20k 스텝)">π0.5 fine-tuning (20k steps)</dd></div><div><dt data-ko="추론">Inference</dt><dd data-ko="비동기 추론 · RTC · 액션 청킹(30) · 10 Hz">Async inference · RTC · action chunking (30) · 10 Hz</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat on"><span class="num">100%</span><span class="lbl" data-ko="고정 위치 성공률">fixed-point success rate</span></div>
+          <div class="stat "><span class="num">270</span><span class="lbl" data-ko="학습 에피소드">training episodes</span></div>
+          <div class="stat "><span class="num">9</span><span class="lbl" data-ko="Pick 영역 그리드 지점">grid points in the pick area</span></div>
+        </div>
+      </div>
+    </div>
+    <h4 data-ko="270 에피소드 그리드 모델의 강건성">Robustness of the 270-episode grid model</h4>
+    <div class="grid g3">
+      <figure class="m video " data-yt="hPsLE7pTi8g" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/varied.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="다양한 위치">Varied positions</b><span class="m-desc" data-ko="컵을 어디에 두어도 작업 완수">Task completed wherever the cup is placed</span></figcaption></figure>
+      <figure class="m video " data-yt="moyEVrBt8H4" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/unseen.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="학습하지 않은 위치">Unseen positions</b><span class="m-desc" data-ko="9개 그리드 지점 밖에서도 성공">Succeeds beyond the 9 grid points</span></figcaption></figure>
+      <figure class="m video " data-yt="Fe7qub5azLg" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/disturb.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="외란 대응 및 복구">Disturbance and recovery</b><span class="m-desc" data-ko="이동한 컵을 다시 추종해 재파지">Re-tracks and re-grasps a moved cup</span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="block" id="pa-task2">
+    <h3 class="sub"><span class="n">B2</span><span data-ko="Task 2: 큐브 스태킹 (다단계 · 순서 의존)">Task 2: cube stacking (multi-step, order-dependent)</span></h3>
+    <div class="two">
+      <div>
+        <div class="grid g1"><figure class="m video wide" data-yt="C46IOesX6f4" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/stack3.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="실로봇 큐브 스태킹">Cube stacking on the real robot</b><span class="m-desc" data-ko="전체 데모: 정해진 색 순서대로 큐브 4개 적재">Full demo: four cubes stacked in a fixed color order</span></figcaption></figure></div>
+        <ol class="mini">
+          <li><span data-ko="&lt;b&gt;순서대로 쌓기.&lt;/b&gt; 빨강 → 파랑 → 노랑 → 흰색"><b>Stack in order.</b> Red → Blue → Yellow → White</span></li>
+          <li><span data-ko="&lt;b&gt;적응.&lt;/b&gt; 큐브를 옮겨도 작업을 완수"><b>Adapt.</b> Still completes the task when cubes are moved</span></li>
+          <li><span data-ko="&lt;b&gt;복구.&lt;/b&gt; 떨어진 큐브를 다시 집어 작업 재개"><b>Recover.</b> Picks up a fallen cube and resumes</span></li>
+        </ol>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="로봇">Robot</dt><dd data-ko="Fairino FR3 협동로봇 · Jodell 전동 그리퍼">Fairino FR3 cobot · Jodell electric gripper</dd></div><div><dt data-ko="카메라">Cameras</dt><dd data-ko="RealSense 2대 (손목 · 상단)">2× RealSense (wrist · top)</dd></div><div><dt data-ko="데이터">Data</dt><dd data-ko="300 에피소드 (기본 200 + 복구 100)">300 episodes (200 base + 100 recovery)</dd></div><div><dt data-ko="모델">Model</dt><dd data-ko="π0.5 파인튜닝 (20k 스텝)">π0.5 fine-tuning (20k steps)</dd></div><div><dt data-ko="동작 속도">Motion speed</dt><dd data-ko="관절 속도 15°/s (기존 2.5°/s)">15°/s joint velocity, up from 2.5°/s</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat on"><span class="num">50/50</span><span class="lbl" data-ko="성공">successful runs</span></div>
+          <div class="stat "><span class="num">300</span><span class="lbl" data-ko="학습 에피소드">training episodes</span></div>
+          <div class="stat "><span class="num">6×</span><span class="lbl" data-ko="동작 속도 향상">faster motion</span></div>
+        </div>
+      </div>
+    </div>
+    <h4 data-ko="동작별 구간 영상">Behaviors, chapter by chapter</h4>
+    <div class="grid g3">
+      <figure class="m video " data-yt="C46IOesX6f4" data-t="4" data-end="22">
+<button type="button" class="shot" aria-label="Play video"><img src="img/stack1.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span><em>0:04–0:22</em></span></button>
+<figcaption><b class="m-title" data-ko="순서대로 쌓기">Stacking in order</b><span class="m-desc" data-ko="빨강 → 파랑 → 노랑 → 흰색, 1.5배속">Red → Blue → Yellow → White, shown at 1.5× speed</span></figcaption></figure>
+      <figure class="m video " data-yt="C46IOesX6f4" data-t="22" data-end="44">
+<button type="button" class="shot" aria-label="Play video"><img src="img/stack2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span><em>0:22–0:44</em></span></button>
+<figcaption><b class="m-title" data-ko="큐브 위치 변경">New cube positions</b><span class="m-desc" data-ko="큐브를 옮겨도 작업을 완수, 1.5배속">Still completes the task when cubes are moved, shown at 1.5× speed</span></figcaption></figure>
+      <figure class="m video " data-yt="C46IOesX6f4" data-t="44" data-end="68">
+<button type="button" class="shot" aria-label="Play video"><img src="img/stack4.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span><em>0:44–1:08</em></span></button>
+<figcaption><b class="m-title" data-ko="자동 복구">Automatic recovery</b><span class="m-desc" data-ko="복구 에피소드 100개로 학습: 떨어진 큐브를 다시 집어 작업 재개">Learned from 100 recovery episodes: picks up a fallen cube and resumes</span></figcaption></figure>
+    </div>
+    <h4 data-ko="로봇 동작 속도 최적화">Robot motion speed optimization</h4>
+    <div class="two">
+      <div>
+        <div class="stats one"><div class="stat "><span class="num">6×</span><span class="lbl" data-ko="관절 속도, 2.5°/s → 15°/s">joint velocity, 2.5°/s → 15°/s</span></div></div>
+        <div class="grid g1">
+          <figure class="m video wide contain" data-yt="KDfpLazGc1M" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/speed-before.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="Before: 원본 타깃 액션 (2.5°/s)">Before: raw target action (2.5°/s)</b></figcaption></figure>
+          <figure class="m video wide contain" data-yt="rYc3me3dOJ0" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/speed-after.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="After: EMA + 델타 스케일링 + 보간 (15°/s)">After: EMA + delta scaling + interpolation (15°/s)</b></figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <ol class="fixes">
+          <li><b data-ko="지터 및 추종 오차">Jitter and tracking error</b><span data-ko="원본 액션은 고속에서 지터와 추종 오차를 유발 → EMA 필터 + 비례 관절 델타 스케일링 + 보간">Raw actions cause jitter and tracking error at high speed → EMA filter + proportional joint delta scaling + interpolation</span></li>
+          <li><b data-ko="그리퍼 비동기">Gripper out of sync</b><span data-ko="그리퍼가 빠른 동작을 따라가지 못함 → 그리퍼 동작 중 속도 램프: 감속 → 유지 → 복원">The gripper cannot keep up with fast motion → velocity ramp: slow down → hold → restore during gripper actions</span></li>
+          <li><b data-ko="목표 지점에서의 진동">Oscillation at targets</b><span data-ko="Pick·Place·Home 자세 도달 시 흔들림 → 거리 기반 속도 스케일링 (100% → 50% → 10%)">Shaking when reaching pick, place and home poses → distance-based velocity scaling (100% → 50% → 10%)</span></li>
+        </ol>
+        <p class="callout dark"><span data-ko="2.5 · 15 · 20 · 25°/s에서 내구 테스트를 진행해, 안정적인 15°/s를 선택했습니다.">Endurance tests at 2.5 · 15 · 20 · 25°/s; 15°/s selected as stable.</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pa-task3">
+    <h3 class="sub"><span class="n">B3</span><span data-ko="Task 3: 양팔 매니퓰레이션 (큐브 전달)">Task 3: bimanual manipulation (cube transfer)</span></h3>
+        <div class="two">
+      <div>
+        <div class="grid g1"><figure class="m video wide" data-yt="LsvU7nIZOuY" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/bimanual.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="양팔 매니퓰레이션: 큐브 전달">Bimanual Manipulation: Cube Transfer</b><span class="m-desc" data-ko="한 팔이 큐브를 집어 넘겨주고, 다른 팔이 다시 집어 박스에 넣습니다">One arm picks the cube and hands it off; the other re-picks it and places it in the box</span></figcaption></figure></div>
+        <div class="chapters"><p class="cap" data-ko="영상 구간 바로 보기">Jump to a part of the video</p><ol><li><button type="button" class="chap" data-yt="LsvU7nIZOuY" data-t="4" data-end="42" data-img="bimanual"><span class="vp" aria-hidden="true">▶</span><code>0:04–0:42</code><span class="vt" data-ko="에피소드 1: 기본 위치">Episode 1: base position</span></button></li><li><button type="button" class="chap" data-yt="LsvU7nIZOuY" data-t="42" data-end="61" data-img="bimanual"><span class="vp" aria-hidden="true">▶</span><code>0:42–1:01</code><span class="vt" data-ko="에피소드 2: 큐브 25° 회전 (2배속)">Episode 2: cube rotated 25° (2× speed)</span></button></li><li><button type="button" class="chap" data-yt="LsvU7nIZOuY" data-t="61" data-end="83" data-img="bimanual"><span class="vp" aria-hidden="true">▶</span><code>1:01–1:23</code><span class="vt" data-ko="에피소드 3: 큐브 45° 회전 (2배속)">Episode 3: cube rotated 45° (2× speed)</span></button></li><li><button type="button" class="chap" data-yt="LsvU7nIZOuY" data-t="83" data-end="105" data-img="bimanual"><span class="vp" aria-hidden="true">▶</span><code>1:23–1:45</code><span class="vt" data-ko="에피소드 4: 큐브 67° 회전 (2배속)">Episode 4: cube rotated 67° (2× speed)</span></button></li><li><button type="button" class="chap" data-yt="LsvU7nIZOuY" data-t="105" data-end="128" data-img="bimanual"><span class="vp" aria-hidden="true">▶</span><code>1:45–2:08</code><span class="vt" data-ko="추론 앱 내부 화면 (2배속)">Inside the inference app (2× speed)</span></button></li></ol></div>
+        <ol class="mini">
+          <li><span data-ko="&lt;b&gt;Pick.&lt;/b&gt; 한 팔이 임의 자세의 큐브를 인식해 파지"><b>Pick.</b> One arm detects the cube at a random pose and grasps it</span></li>
+          <li><span data-ko="&lt;b&gt;Hand off.&lt;/b&gt; 두 팔이 모두 닿는 구역에 내려놓음"><b>Hand off.</b> Sets it down in a zone both arms can reach</span></li>
+          <li><span data-ko="&lt;b&gt;Re-pick.&lt;/b&gt; 다른 팔이 그 구역에서 큐브를 파지"><b>Re-pick.</b> The other arm grasps the cube from the zone</span></li>
+          <li><span data-ko="&lt;b&gt;Place.&lt;/b&gt; 큐브를 박스에 넣고 그리퍼를 엶"><b>Place.</b> Puts the cube in the box and opens the gripper</span></li>
+        </ol>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2026.09 – 현재">2026.09 – present</dd></div><div><dt data-ko="로봇">Robots</dt><dd data-ko="Fairino FR3 + FR5 듀얼 암 · 전동 그리퍼 2개">Fairino FR3 + FR5 dual arm · 2 electric grippers</dd></div><div><dt data-ko="카메라">Cameras</dt><dd data-ko="3대 (상단 · 좌 · 우)">3 (top · left · right)</dd></div><div><dt data-ko="텔레오퍼레이션">Teleoperation</dt><dd data-ko="Quest WebXR · SpaceMouse, 125 Hz 서보 제어, 30 Hz 녹화">Quest WebXR · SpaceMouse, 125 Hz servo control, 30 Hz recording</dd></div><div><dt data-ko="데이터">Data</dt><dd data-ko="75 에피소드 · LeRobot v3 · 30 fps · 14차원 state / action">75 episodes · LeRobot v3 · 30 fps · 14-dim state / action</dd></div><div><dt data-ko="모델">Model</dt><dd data-ko="π0.5 전체 파인튜닝 (20k 스텝)">π0.5 full fine-tuning (20k steps)</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat on"><span class="num">20/20</span><span class="lbl" data-ko="실로봇 평가 성공">real-robot evaluation runs</span></div>
+          <div class="stat "><span class="num">75</span><span class="lbl" data-ko="학습 에피소드">training episodes</span></div>
+          <div class="stat "><span class="num">14</span><span class="lbl" data-ko="state / action 차원">state / action dims</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h4 data-ko="데이터셋 및 모델 비교">Dataset and model comparison</h4>
+    <div class="two">
+      <div>
+        <div class="bars" aria-hidden="true"><span style="flex:30" class="on">30</span><span style="flex:15">15</span><span style="flex:15">15</span><span style="flex:15">15</span></div>
+        <div class="bars lbls" aria-hidden="true"><span style="flex:30">Base</span><span style="flex:15">Rot. 1</span><span style="flex:15">Rot. 2</span><span style="flex:15">Rot. 3</span></div>
+        <p class="cap" data-ko="75 에피소드: 기본 30개로 작업을 학습하고, 회전 45개(3가지 회전 × 15)로 큐브 방향의 범위를 넓혔습니다. LeRobot v3 · 30 fps · 카메라 상단 / 좌 / 우.">75 episodes: 30 base episodes teach the task; 45 rotation episodes (3 rotations × 15) widen the range of cube orientations. LeRobot v3 · 30 fps · cameras top / left / right.</p>
+        <div class="cmp">
+          <div><b>SmolVLA</b><small>PEFT · 100k steps</small><p data-ko="&lt;em&gt;미흡.&lt;/em&gt; 정답 대비 최대 약 25° 오차, 그리퍼 출력 불안정"><em>Poor.</em> Offsets up to ~25° from ground truth, jittery gripper output</p></div>
+          <div><b>π0.5</b><small>LoRA · 20k steps</small><p data-ko="&lt;em&gt;개선됐지만 부족.&lt;/em&gt; 청크 끝에서 8–9° 드리프트, 왼팔 스파이크"><em>Better, not enough.</em> 8–9° drift at the end of the chunk, left-arm spikes</p></div>
+          <div class="on"><b>π0.5</b><small>Full fine-tuning · 20k steps</small><p data-ko="&lt;em&gt;배포.&lt;/em&gt; 오른팔 약 1° 이내, 왼팔과 그리퍼는 거의 일치"><em>Deployed.</em> Right arm within ~1°, left arm and grippers nearly exact</p></div>
+        </div>
+      </div>
+      <div class="grid g1">
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/offline-check.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="오프라인 검증: 예측 vs 정답 액션 (π0.5 full)">Offline check: predicted vs ground-truth actions (π0.5 full)</b><span class="m-desc" data-ko="50스텝 액션 청크 1개, 14채널 (팔당 관절 6 + 그리퍼). 파랑 = 정답, 주황 = 예측.">One 50-step action chunk, 14 channels (6 joints + gripper per arm). Blue = ground truth, orange = prediction.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <h4 data-ko="실로봇 평가">Real-robot evaluation</h4>
+    <div class="two">
+      <div>
+        <div class="grid g2">
+          <figure class="m ">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/eval-start.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="시작">Start</b><span class="m-desc" data-ko="큐브가 구역 밖에 있음">Cube outside the zone</span></figcaption></figure>
+          <figure class="m ">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/eval-end.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="종료 → SUCCESS">End → SUCCESS</b><span class="m-desc" data-ko="큐브가 박스 안에 있음">Cube in the box</span></figcaption></figure>
+        </div>
+        <p class="callout dark"><span data-ko="평가 에피소드 &lt;b&gt;20회 중 20회&lt;/b&gt; 성공 · 제한 시간 60초 · 에피소드당 약 33–42초"><b>20/20</b> evaluation episodes succeeded · 60 s time limit · about 33–42 s per episode</span></p>
+        <p class="rot"><b data-ko="큐브 초기 회전">Initial cube rotation</b><span>0°</span><span>25°</span><span>45°</span><span>67°</span><em data-ko="모든 조건에서 성공">success in every condition</em></p>
+      </div>
+      <div>
+        <ol class="mini" style="margin-top:0">
+          <p class="cap" data-ko="자동 성공 판정 (OpenCV)">Automatic success detection (OpenCV)</p>
+          <li><span data-ko="HSV 마스크로 큐브 검출 (상단 카메라, 10 Hz)">Find the cube with an HSV mask (top camera, 10 Hz)</span></li>
+          <li><span data-ko="시작 프레임에서 박스 구역 자동 검출">Detect the box zone automatically on the start frame</span></li>
+          <li><span data-ko="그리퍼가 열린 채 큐브가 0.8초간 구역에 머물면 SUCCESS">SUCCESS when the cube stays in the zone with grippers open for 0.8 s</span></li>
+          <li><span data-ko="제한 시간 초과 시 FAIL: 사람의 판단 없이 일관된 평가">FAIL at the time limit: consistent evaluation without human judgment</span></li>
+        </ol>
+      </div>
+    </div>
+
+  </article>
+
+  <article class="block">
+    <h3 class="sub"><span class="n">C</span><span data-ko="핵심 교훈">Key takeaways</span></h3>
+    <div class="cards c3">
+      <div><b data-ko="성능은 데이터 설계가 좌우한다">Data design drives performance</b><p data-ko="지점당 10 → 20 → 30 에피소드 비교 실험으로 데이터 커버리지와 양이 일반화를 결정한다는 것을 확인했습니다.">The 10 → 20 → 30 episodes-per-point study showed that data coverage and volume decide generalization.</p></div>
+      <div><b data-ko="실패를 데이터에 담는다">Put failures in the data</b><p data-ko="성공 시연만으로는 복구를 가르칠 수 없어, 실패와 교정 상황을 의도적으로 수집했습니다.">Success-only demos cannot teach recovery, so failures and corrections were collected on purpose.</p></div>
+      <div><b data-ko="실로봇에서 검증한다">Validate on the real robot</b><p data-ko="데이터 수집 도구부터 배포, 속도 튜닝까지 현장 적용 수준으로 직접 구축했습니다.">Built everything from the data tool to deployment and speed tuning, to a field-ready level.</p></div>
+    </div>
+    <p class="pl"><a href="https://www.youtube.com/playlist?list=PLUGJajnenRc0" target="_blank" rel="noopener" data-ko="Physical AI 전체 재생목록 ↗">Full Physical AI playlist ↗</a>
+    <a href="https://www.youtube.com/playlist?list=PLICK1mYaUeCg" target="_blank" rel="noopener" data-ko="최종 데모 3편 (양팔 · 스태킹 · 컵) ↗">3 final demos (bimanual · stacking · cup) ↗</a></p>
+  </article>
+</div>
+<div class="ptab" id="pf-llm" hidden>
+  <header class="sec-head"><p class="eyebrow" data-ko="Part 2 · 2024 – 2025">Part 2 · 2024 – 2025</p><h2 data-ko="LLM · RAG">LLM · RAG</h2><p class="lead" data-ko="로컬 LLM과 RAG로 만든 사내 생성형 AI 도구. 데이터가 회사 밖으로 나가지 않습니다.">In-house generative AI tools with local LLMs and RAG, where data never leaves the company.</p></header>
+
+  <article class="block" id="pj-chatbot">
+    <h3 class="sub"><span class="n">01</span><span data-ko="프라이빗 AI 챗봇: 보안이 보장되는 사내 어시스턴트">Private AI chatbot: a secure in-house assistant</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m video wide" data-yt="0QzjKr_lMAg" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/chatbot.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="프라이빗 AI 챗봇 데모">Private AI chatbot demo</b><span class="m-desc" data-ko="문서, 이미지, 음성, 웹을 대상으로 한 Llama 3.1 + RAG">Llama 3.1 + RAG over documents, images, audio and web</span></figcaption></figure>
+        <figure class="m wide">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/chatbot-kb.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="지식 베이스 빌더">Knowledge base builder</b><span class="m-desc" data-ko="PDF / CSV, 이미지, 음성 업로드, URL로 웹 페이지 추가, 한국어 음성 인식 및 OCR">Upload PDF / CSV files, images and audio, add web pages by URL, Korean speech recognition and OCR</span></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2024.06 – 2024.11">2024.06 – 2024.11</dd></div><div><dt data-ko="역할">Role</dt><dd data-ko="파이프라인 설계 및 개발, LLM 선정, RAG 통합, 성능 평가">Pipeline design and development, LLM selection, RAG integration, evaluation</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · LangChain · Llama 3.1 · LLaVA 13B · FAISS · Streamlit">Python · LangChain · Llama 3.1 · LLaVA 13B · FAISS · Streamlit</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat "><span class="num">+25%</span><span class="lbl" data-ko="응답 정확도">answer accuracy</span></div>
+          <div class="stat "><span class="num">+20%</span><span class="lbl" data-ko="RAG 기반 응답 품질">response quality with RAG</span></div>
+          <div class="stat on"><span class="num">On-prem</span><span class="lbl" data-ko="데이터가 서버 밖으로 나가지 않음">data never leaves the server</span></div>
+        </div>
+        <ol class="flow">
+          <li><span data-ko="문서 (PDF, CSV) · 이미지 → LLaVA 13B / OCR · 음성 → 텍스트 변환 · 웹 URL">Documents (PDF, CSV) · images → LLaVA 13B / OCR · audio → speech-to-text · web URLs</span></li>
+          <li><span data-ko="청킹 + 임베딩 → FAISS 벡터 DB">Chunking + embedding → FAISS vector DB</span></li>
+          <li><span data-ko="사용자 질문 → top-k 문맥 검색">User question → retrieve top-k context</span></li>
+          <li><span data-ko="Llama 3.1 (로컬 LLM) → 답변 + 출처">Llama 3.1 (local LLM) → answer + sources</span></li>
+        </ol>
+        <p class="cap" data-ko="외부 API 없이 사내 로컬 서버에서 동작합니다.">Runs on a local server with no external API.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pj-qa">
+    <h3 class="sub"><span class="n">02</span><span data-ko="QA 데이터셋 생성: End-to-End LLM 파이프라인">QA dataset generation: end-to-end LLM pipeline</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/qa-pipeline.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="QA 생성 파이프라인">QA generation pipeline</b><span class="m-desc" data-ko="공개·사내 문서를 문맥과 출처가 포함된 QA 쌍으로 변환해 QA 시스템의 학습과 평가에 활용">Turns public and internal documents into QA pairs with context and sources, for training and evaluating QA systems</span></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2024.03 – 2024.06">2024.03 – 2024.06</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · LangChain · Google PaLM · FAISS · LSH · Streamlit">Python · LangChain · Google PaLM · FAISS · LSH · Streamlit</dd></div></dl>
+        <div class="stats duo">
+          <div class="stat "><span class="num">+30%</span><span class="lbl" data-ko="데이터셋 생성 자동화율">dataset generation automation</span></div>
+          <div class="stat "><span class="num">+20%</span><span class="lbl" data-ko="응답 품질">answer quality</span></div>
+        </div>
+        <ol class="mini"><li><span data-ko="&lt;b&gt;수집.&lt;/b&gt; 웹 크롤러, PDF, CSV, 음성 인식"><b>Collect.</b> web crawler, PDF, CSV, speech-to-text</span></li><li><span data-ko="&lt;b&gt;전처리.&lt;/b&gt; 노이즈 및 서식 정리"><b>Pre-process.</b> clean noise and formatting</span></li><li><span data-ko="&lt;b&gt;청킹.&lt;/b&gt; 텍스트를 청크로 분할"><b>Chunk.</b> split text into chunks</span></li><li><span data-ko="&lt;b&gt;임베딩 · 저장.&lt;/b&gt; 임베딩 모델 → FAISS"><b>Embed & store.</b> embedding model → FAISS</span></li><li><span data-ko="&lt;b&gt;질문 생성.&lt;/b&gt; LLM이 질문 작성 (프롬프트 1)"><b>Ask.</b> LLM writes questions (prompt 1)</span></li><li><span data-ko="&lt;b&gt;답변 생성.&lt;/b&gt; LSH 문맥 검색, LLM이 답변 작성 (프롬프트 2)"><b>Answer.</b> LSH context search, LLM writes answers (prompt 2)</span></li><li><span data-ko="&lt;b&gt;평가.&lt;/b&gt; 코사인 유사도로 최적 답변 선택"><b>Evaluate.</b> cosine similarity picks the best answer</span></li><li><span data-ko="&lt;b&gt;검수.&lt;/b&gt; 사람 검수 → 최종 QA 데이터셋"><b>Review.</b> human review → final QA dataset</span></li></ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pj-filesearch">
+    <h3 class="sub"><span class="n">03</span><span data-ko="파일 검색 엔진">File search engine</span></h3>
+    <div class="two">
+      <div class="grid g1"><figure class="m video wide" data-yt="E-9QapeEQX4" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/filesearch.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="파일 검색 엔진 데모">File search engine demo</b></figcaption></figure></div>
+      <div class="prose"><p data-ko="사내 문서·이미지 아카이브를 검색하고 결과를 다운로드할 수 있습니다. 2024년에 개발했습니다.">Searches internal document and image archives and lets users download the results. Built in 2024.</p></div>
+    </div>
+  </article>
+</div>
+<div class="ptab" id="pf-vision" hidden>
+  <header class="sec-head"><p class="eyebrow" data-ko="Part 3 · 2018 – 2024">Part 3 · 2018 – 2024</p><h2 data-ko="비전 결함 검사">Vision defect inspection</h2><p class="lead" data-ko="딥러닝 표면 결함 검사를 연구에서 생산 라인 검사 셀까지. 석·박사 연구(SCI 논문 2편)와 산업 프로젝트이며, 정확도는 테스트 세트 기준입니다.">Deep learning surface-defect inspection, from research to production-line inspection cells. M.S. and Ph.D. research (2 SCI papers) and industry projects; accuracy on test sets.</p></header>
+  <div class="stats quad4">
+    <div class="stat "><span class="num">98.67%</span><span class="lbl" data-ko="GMAW 용접 · 2023 – 2024">GMAW welding · 2023 – 2024</span></div>
+    <div class="stat "><span class="num">99.23%</span><span class="lbl" data-ko="모터 하우징 · 2022 – 2023">Motor housing · 2022 – 2023</span></div>
+    <div class="stat "><span class="num">98.52%</span><span class="lbl" data-ko="볼 조인트 소켓 · 2021">Ball joint socket · 2021</span></div>
+    <div class="stat "><span class="num">97%</span><span class="lbl" data-ko="O-링 · 2018 – 2020 (석사)">O-ring · 2018 – 2020 (M.S.)</span></div>
+  </div>
+  <ol class="pipe"><li><span>1</span><b data-ko="데이터 획득">Acquisition</b></li><li><span>2</span><b data-ko="전처리">Pre-processing</b></li><li><span>3</span><b data-ko="증강">Augmentation</b></li><li><span>4</span><b data-ko="모델 설계">Model design</b></li><li><span>5</span><b data-ko="평가">Evaluation</b></li><li><span>6</span><b data-ko="배포">Deployment</b></li></ol>
+
+  <article class="block" id="pj-gmaw">
+    <h3 class="sub"><span class="n">01</span><span data-ko="GMAW 용접 품질: 영상 + 센서 멀티모달 AI">GMAW welding quality: video + sensor multimodal AI</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/gmaw-arch.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="멀티모달 아키텍처">Multimodal architecture</b><span class="m-desc" data-ko="전압·전류·가스 유량 스펙트로그램 + 용접 영상 → ResNet50 인코더 4개 → 특징 융합 → OK / NG">Voltage, current and gas-flow spectrograms + welding video → four ResNet50 encoders → feature fusion → OK / NG</span></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2023.09 – 2024.02">2023.09 – 2024.02</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · TensorFlow · Keras · OpenCV · ResNet50">Python · TensorFlow · Keras · OpenCV · ResNet50</dd></div></dl>
+        <div class="stats one"><div class="stat "><span class="num">98.67%</span><span class="lbl" data-ko="OK / NG 테스트 정확도">OK / NG test accuracy</span></div></div>
+        <ul class="dots">
+          <li><span data-ko="타임스탬프 동기화된 영상/센서 쌍 750개 (OK 500 / NG 250)">750 timestamp-synchronized video/sensor pairs (OK 500 / NG 250)</span></li>
+          <li><span data-ko="센서 시계열 → 스펙트로그램 (슬라이딩 윈도우, 50% 중첩)">Sensor time series → spectrograms (sliding window, 50% overlap)</span></li>
+          <li><span data-ko="실시간 결함 감지 시스템 파일럿 프로젝트 완료">Real-time defect detection pilot project completed</span></li>
+        </ul>
+        <table class="tbl"><tbody>
+          <tr><td>Baseline CNN</td><td>90.36%</td></tr>
+          <tr><td>InceptionV3</td><td>96.67%</td></tr>
+          <tr><td>EfficientNetB2</td><td>97.33%</td></tr>
+          <tr class="on"><td>ResNet50</td><td>98.67%</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pj-motor">
+    <h3 class="sub"><span class="n">02</span><span data-ko="모터 하우징: 미세 결함과 불균형 데이터">Motor housing: tiny defects and imbalanced data</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/motor-a.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="실제 결함과 SDG-GAN 합성 결함">Real and SDG-GAN synthetic defects</b></figcaption></figure>
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/motor-b.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="이미지 패칭">Image patching</b><span class="m-desc" data-ko="종횡비를 유지해 리사이즈한 뒤 256 × 256 패치 16개로 분할">Aspect-preserving resize, then 16 patches of 256 × 256</span></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2022.06 – 2023.05">2022.06 – 2023.05</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · TensorFlow · Keras · GAN · CNN">Python · TensorFlow · Keras · GAN · CNN</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat on"><span class="num">99.23%</span><span class="lbl" data-ko="테스트 정확도">test accuracy</span></div>
+          <div class="stat "><span class="num">99.40%</span><span class="lbl" data-ko="10-fold CV 평균">10-fold CV mean</span></div>
+          <div class="stat "><span class="num">3.58M</span><span class="lbl" data-ko="파라미터 (ResNet50: 24.15M)">params (ResNet50: 24.15M)</span></div>
+        </div>
+        <p class="note"><span data-ko="&lt;b&gt;문제.&lt;/b&gt; 3584 × 578 px 이미지 속 약 20 × 23 px 크기의 결함, 결함 클래스당 이미지는 34–37장뿐."><b>Problem.</b> ~20 × 23 px defects in 3584 × 578 px images; only 34–37 images per defect class.</span></p>
+        <ol class="fixes">
+          <li><b data-ko="이미지 패칭">Image patching</b><span data-ko="종횡비 유지 리사이즈 후 256 × 256 패치 16개">Aspect-preserving resize, then 16 patches of 256 × 256</span></li>
+          <li><b data-ko="SDG-GAN">SDG-GAN</b><span data-ko="DCGAN보다 FID가 낮은 합성 결함 생성 (클래스당 1,000장). 특허 KR102674100B1.">Synthetic defects with lower FID than DCGAN (1,000 per class). Patent KR102674100B1.</span></li>
+          <li><b data-ko="Inception-CNN">Inception-CNN</b><span data-ko="모든 크기의 결함을 위한 멀티스케일 특징">Multi-scale features for defects of any size</span></li>
+        </ol>
+        <p class="cap" data-ko="SOTA 대비: ResNet50 93.85% · EfficientNetV2S 90.77%.">Versus state of the art: ResNet50 93.85% · EfficientNetV2S 90.77%.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pj-ball">
+    <h3 class="sub"><span class="n">03</span><span data-ko="볼 조인트 소켓: 2D 카메라로 3D 부품 검사">Ball joint socket: inspecting a 3D part with 2D cameras</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m video wide contain" data-yt="D5LD3Pr9lrE" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/ball-cams.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="볼 조인트 3D 검사 데모">Ball joint 3D inspection demo</b><span class="m-desc" data-ko="2D 카메라 5대로 모든 면을 촬영: 3D 카메라의 저비용 대안">Five 2D cameras cover every surface: a low-cost alternative to 3D cameras</span></figcaption></figure>
+        <figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/ball-attn.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="공간·채널 어텐션 모듈">Spatial and channel attention module</b></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2021.05 – 2021.11">2021.05 – 2021.11</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · TensorFlow · NumPy · Scikit-learn">Python · TensorFlow · NumPy · Scikit-learn</dd></div></dl>
+        <div class="stats one"><div class="stat "><span class="num">98.52%</span><span class="lbl" data-ko="OK / NG 정확도, 어텐션 없는 CNN 대비 18.2% 향상">OK / NG accuracy, 18.2% above the CNN without attention</span></div></div>
+        <ul class="dots">
+          <li><span data-ko="&lt;b&gt;문제.&lt;/b&gt; 복잡한 3D 형상 · 금속 반사 · 다양한 결함"><b>Problem.</b> Complex 3D shape · metal reflections · varied defects</span></li>
+          <li><span data-ko="&lt;b&gt;전처리.&lt;/b&gt; 조명 저감 + 감마 보정으로 반사 억제"><b>Pre-processing.</b> Lower lighting + gamma correction against reflections</span></li>
+          <li><span data-ko="&lt;b&gt;모델.&lt;/b&gt; 공간·채널 어텐션(SCA) CNN이 결함 영역에 집중"><b>Model.</b> CNN with spatial and channel attention (SCA) focuses on defect regions</span></li>
+          <li><span data-ko="&lt;b&gt;결과.&lt;/b&gt; 비교 모델 중 파라미터가 가장 적고 추론이 가장 빨라 실시간 검사 가능. 생산 라인에 구축, 특허 KR102548130B1."><b>Result.</b> Fewest parameters and fastest inference among compared models: real-time. Built into the production line; patent KR102548130B1.</span></li>
+        </ul>
+        <div class="grid g1"><figure class="m wide contain">
+<button type="button" class="shot" aria-label="Enlarge image"><img src="img/ball-chart.jpg" alt="" loading="lazy"></button>
+<figcaption><b class="m-title" data-ko="처리 시간 기준 모델 비교">Model comparison by processing time</b></figcaption></figure></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="block" id="pj-oring">
+    <h3 class="sub"><span class="n">04</span><span data-ko="O-링 검사 프레임워크">O-ring inspection framework</span></h3>
+    <div class="two">
+      <div class="grid g1">
+        <figure class="m video wide contain" data-yt="--_GVnEgBFI" data-t="0" data-end="0">
+<button type="button" class="shot" aria-label="Play video"><img src="img/oring-pipe.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"><i></i><span data-ko="재생">Watch</span></span></button>
+<figcaption><b class="m-title" data-ko="O-링 검사 데모">O-ring inspection demo</b><span class="m-desc" data-ko="EfficientDet-D1로 O-링 위치 검출 → 크롭 및 감마 보정 → EfficientNet-B0 전이학습으로 OK / NG 판정">EfficientDet-D1 localizes the O-ring → crop and gamma correction → EfficientNet-B0 transfer learning for OK / NG</span></figcaption></figure>
+      </div>
+      <div>
+        <dl class="spec"><div><dt data-ko="기간">Period</dt><dd data-ko="2018.09 – 2020.11 (석사)">2018.09 – 2020.11 (M.S.)</dd></div><div><dt data-ko="기술 스택">Stack</dt><dd data-ko="Python · EfficientDet-D1 · EfficientNet-B0 · LabelImg">Python · EfficientDet-D1 · EfficientNet-B0 · LabelImg</dd></div></dl>
+        <div class="stats tri">
+          <div class="stat on"><span class="num">97%</span><span class="lbl" data-ko="테스트 정확도">test accuracy</span></div>
+          <div class="stat "><span class="num">4,321</span><span class="lbl" data-ko="이미지">images</span></div>
+          <div class="stat "><span class="num">10+</span><span class="lbl" data-ko="O-링 규격">O-ring sizes</span></div>
+        </div>
+        <ul class="dots">
+          <li><span data-ko="&lt;b&gt;학위논문.&lt;/b&gt; 딥러닝 알고리즘 기반 O-링 결함 검사 프레임워크 (울산대학교 석사)"><b>Thesis.</b> Deep learning-based O-ring defect inspection framework (M.S., University of Ulsan)</span></li>
+          <li><span data-ko="&lt;b&gt;수상.&lt;/b&gt; ICONI 2020 우수논문상"><b>Award.</b> ICONI 2020 Best Paper Award</span></li>
+          <li><span data-ko="&lt;b&gt;특허.&lt;/b&gt; 딥러닝 기반 엔드-투-엔드 O-RING 결함 검출 방법 (KR102402194B1, 등록)"><b>Patent.</b> End-to-end deep learning O-ring defect detection (KR102402194B1, granted)</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span class="brand-name">[Your Name]</span> · <span data-ko="AI 연구 엔지니어 · 대한민국 부산">AI Research Engineer · Busan, Korea</span></div></footer>
+
+<dialog id="lb" aria-label="Media viewer">
+  <div class="lb-bar"><span id="lb-count"></span><button type="button" id="lb-close" aria-label="Close">✕</button></div>
+  <div class="lb-stage"><button type="button" id="lb-prev" aria-label="Previous">‹</button><div id="lb-view"></div><button type="button" id="lb-next" aria-label="Next">›</button></div>
+  <div class="lb-cap"><b id="lb-title"></b><span id="lb-desc"></span><a id="lb-yt" target="_blank" rel="noopener" hidden>YouTube ↗</a></div>
+</dialog>
+<script src="me.js"></script>
+<script>(function(){
+  var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s);}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s));};
+  var VIEWS=['home','projects','portfolio'];
+
+  /* ---------- personal details from me.js (so index.html can be replaced without retyping them) ---------- */
+  var ME=window.ME||{};
+  if(ME.name && ME.name.indexOf('[')!==0){
+    $$('.brand-name, #person-name').forEach(function(el){el.textContent=ME.name;});
+    document.title=ME.name+' · AI Research Engineer';
+  }
+  if(ME.email && ME.email.indexOf('[')!==0){ var em=document.getElementById('email'); if(em) em.textContent=ME.email; }
+
+  /* ---------- language ---------- */
+  function setLang(l){
+    root.lang=l;
+    $$('[data-ko]').forEach(function(el){
+      if(el.dataset.en===undefined) el.dataset.en=el.innerHTML;
+      el.innerHTML = l==='ko' ? el.dataset.ko : el.dataset.en;
+    });
+    $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
+    try{localStorage.setItem('pf-lang',l);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('pf-lang');}catch(e){}
+  if((saved || ((navigator.language||'').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en'))==='ko') setLang('ko');
+
+  /* ---------- views (Home / Projects / Portfolio) ---------- */
+  function setView(v){
+    if(VIEWS.indexOf(v)<0) v='home';
+    VIEWS.forEach(function(n){var el=document.getElementById(n); el.hidden=(n!==v);});
+    $$('.nl[data-view]').forEach(function(b){ if(b.dataset.view===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    return v;
+  }
+  function setTab(id){
+    $$('.ptab').forEach(function(t){t.hidden=(t.id!==id);});
+    $$('.ptabbtn').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.ptab===id));});
+  }
+  function go(target){
+    var p=target.split(':'), v=setView(p[0]), el=p[1]&&document.getElementById(p[1]);
+    try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; }
+    if(el){ var tab=el.closest('.ptab'); if(tab) setTab(tab.id); el.scrollIntoView({block:'start'}); }
+    else window.scrollTo(0,0);
+  }
+  setView((location.hash||'').slice(1));
+  window.addEventListener('hashchange',function(){ setView((location.hash||'').slice(1)); window.scrollTo(0,0); });
+
+
+  /* ---------- home: highlight the section you are in ---------- */
+  var chips=$$('.jump .chip'), bar=$('.jump-in'), ticking=false;
+  function spy(){
+    ticking=false;
+    if(document.getElementById('home').hidden) return;
+    var active=null, line=170;
+    chips.forEach(function(c){ var el=document.getElementById(c.dataset.go.split(':')[1]); if(el && el.getBoundingClientRect().top<=line) active=c; });
+    if(innerHeight+scrollY >= document.documentElement.scrollHeight-4) active=chips[chips.length-1];
+    chips.forEach(function(c){ if(c===active){ if(c.getAttribute('aria-current')!=='true'){ c.setAttribute('aria-current','true'); if(bar) bar.scrollLeft=c.offsetLeft-bar.clientWidth/2+c.clientWidth/2; } } else c.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(spy);} },{passive:true});
+  spy();
+
+  /* ---------- pipeline explorer ---------- */
+  var stageN=1, STAGES=$$('.stage').length;
+  function setStage(n){
+    stageN=Math.max(1,Math.min(STAGES,n));
+    $$('.stage').forEach(function(s){s.hidden=(+s.dataset.stage!==stageN);});
+    $$('.stagebtn').forEach(function(b){var k=+b.dataset.stage; b.setAttribute('aria-pressed',String(k===stageN)); b.classList.toggle('done',k<stageN);});
+    var c=document.getElementById('stage-count'); if(c) c.textContent=stageN+' / '+STAGES;
+    $$('[data-stage-step]').forEach(function(b){var d=+b.dataset.stageStep; b.disabled=(d<0&&stageN===1)||(d>0&&stageN===STAGES); b.style.visibility=b.disabled?'hidden':'';});
+  }
+  setStage(1);
+
+  /* ---------- media viewer ---------- */
+  /* YouTube players are blocked inside the claude.ai artifact viewer and on file://, so there the viewer shows the still
+     with a button that opens YouTube. On a normal web host the video plays in place. */
+  var canEmbed=/^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname||'');
+  var lb=$('#lb'), view=$('#lb-view'), items=[], cur=0;
+  document.addEventListener('securitypolicyviolation',function(e){ if(/frame/.test(e.violatedDirective||'')){canEmbed=false; if(lb.open) show(cur);} });
+  function fromFig(f){
+    var t=$('.m-title',f), d=$('.m-desc',f);
+    return {src:$('img',f).getAttribute('src'), yt:f.dataset.yt||'', t:+(f.dataset.t||0), end:+(f.dataset.end||0), title:t?t.textContent:'', desc:d?d.textContent:''};
+  }
+  function ytUrl(it){return 'https://www.youtube.com/watch?v='+it.yt+(it.t?'&t='+it.t+'s':'');}
+  function show(i){
+    cur=(i+items.length)%items.length;
+    var it=items[cur]; view.innerHTML='';
+    if(it.yt && canEmbed){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+it.yt+'?autoplay=1&rel=0'+(it.t?'&start='+it.t:'')+(it.end?'&end='+it.end:'');
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=it.title;
+      view.appendChild(f);
+    }else{
+      var img=document.createElement('img'); img.src=it.src; img.alt=it.title;
+      if(it.yt){
+        var w=document.createElement('div'); w.className='lb-poster'; w.appendChild(img);
+        var a=document.createElement('a'); a.className='lb-go'; a.href=ytUrl(it); a.target='_blank'; a.rel='noopener';
+        a.textContent=(root.lang==='ko'?'▶  YouTube에서 재생':'▶  Play on YouTube');
+        w.appendChild(a); view.appendChild(w);
+      }else view.appendChild(img);
+    }
+    $('#lb-title').textContent=it.title; $('#lb-desc').textContent=it.desc;
+    var y=$('#lb-yt'); y.hidden=!it.yt; if(it.yt) y.href=ytUrl(it);
+    $('#lb-count').textContent=(cur+1)+' / '+items.length;
+    var one=items.length<2; $('#lb-prev').style.visibility=$('#lb-next').style.visibility=one?'hidden':'';
+  }
+  function closeLb(){view.innerHTML=''; if(lb.open) lb.close();}
+  lb.addEventListener('close',function(){view.innerHTML='';});
+
+  /* ---------- one click handler for everything (survives language swaps) ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target, b;
+    if((b=t.closest('.lang button'))) return setLang(b.dataset.lang);
+    if((b=t.closest('[data-go]'))) return go(b.dataset.go);
+    if((b=t.closest('.ptabbtn'))) return setTab(b.dataset.ptab);
+    if((b=t.closest('.stagebtn'))) return setStage(+b.dataset.stage);
+    if((b=t.closest('[data-stage-step]'))){ setStage(stageN+(+b.dataset.stageStep)); var ex=document.getElementById('pa-pipeline'); if(ex && ex.getBoundingClientRect().top<0) ex.scrollIntoView({block:'start'}); return; }
+    if((b=t.closest('[data-filter]'))){
+      var f=b.dataset.filter;
+      $$('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      $$('.pcard').forEach(function(c){c.hidden=!(f==='all'||c.dataset.cat===f);});
+      return;
+    }
+    if((b=t.closest('.chap'))){
+      var list=$$('.chap', b.closest('.chapters'));
+      items=list.map(function(x){return {src:'img/'+x.dataset.img+'.jpg', yt:x.dataset.yt, t:+x.dataset.t, end:+x.dataset.end, title:$('.vt',x).textContent, desc:''};});
+      show(list.indexOf(b)); if(!lb.open) lb.showModal(); return;
+    }
+    if((b=t.closest('.shot'))){
+      var fig=b.closest('figure.m'), scope=fig.closest('.stage, .block, .ptab, .view');
+      var figs=$$('figure.m',scope).filter(function(x){return x.offsetParent!==null;});
+      items=figs.map(fromFig); show(Math.max(0,figs.indexOf(fig))); if(!lb.open) lb.showModal(); return;
+    }
+    if(t.closest('#lb-close')) return closeLb();
+    if(t.closest('#lb-prev')) return show(cur-1);
+    if(t.closest('#lb-next')) return show(cur+1);
+    if(t===lb) return closeLb();
+  });
+  document.addEventListener('keydown',function(e){
+    if(lb.open){ if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); return; }
+    var ex=document.getElementById('pa-pipeline');
+    if(ex && ex.offsetParent!==null && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+      var r=ex.getBoundingClientRect();
+      if(r.top<innerHeight*0.6 && r.bottom>innerHeight*0.3){ if(e.key==='ArrowLeft') setStage(stageN-1); if(e.key==='ArrowRight') setStage(stageN+1); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
