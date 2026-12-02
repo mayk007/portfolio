@@ -423,6 +423,12 @@ ol.cards{counter-reset:c}
 .chap.on .vt{font-weight:600}
 
 .chap{grid-template-columns:auto 88px minmax(0,1fr)}
+
+/* inline player v2: close control sits under the video, clear of YouTube's own buttons */
+.player{position:static;aspect-ratio:auto;border:0;border-radius:0;overflow:visible;background:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.player-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.player-x{position:static;width:auto;height:auto;border-radius:6px;padding:4px 10px;background:none;border:1px solid var(--line);color:var(--muted);font:500 12.5px var(--mono)}
+.player-x:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 </style>
 </head>
 <body>
@@ -1215,8 +1221,9 @@ ol.cards{counter-reset:c}
     var f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed/'+it.yt+'?autoplay=1&rel=0&playsinline=1'+(it.t?'&start='+it.t:'')+(it.end?'&end='+it.end:'');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=it.title||'Video';
-    var x=document.createElement('button'); x.type='button'; x.className='player-x'; x.setAttribute('aria-label','Close video'); x.textContent='✕';
-    box.appendChild(f); box.appendChild(x);
+    var fr=document.createElement('div'); fr.className='player-frame'; fr.appendChild(f);
+    var x=document.createElement('button'); x.type='button'; x.className='player-x'; x.textContent=(root.lang==='ko'?'✕ 영상 닫기':'✕ Close video');
+    box.appendChild(fr); box.appendChild(x);
     var s=$('.shot',fig); fig.insertBefore(box,s); s.hidden=true;
     fig.classList.add('is-playing'); playing=fig;
   }
